@@ -70,15 +70,15 @@ export default function Header() {
             <NavigationMenuList>
               {navigationItems.map((item) => (
                 <NavigationMenuItem key={item.href}>
-                  <Link href={item.href} data-testid={`link-${item.label.toLowerCase()}`}>
-                    <NavigationMenuLink
-                      className={`text-muted-foreground hover:text-primary transition-colors px-3 py-2 ${
-                        location === item.href ? "text-primary" : ""
-                      }`}
-                    >
-                      {item.label}
-                    </NavigationMenuLink>
-                  </Link>
+                  <NavigationMenuLink
+                    href={item.href}
+                    className={`text-muted-foreground hover:text-primary transition-colors px-3 py-2 ${
+                      location === item.href ? "text-primary" : ""
+                    }`}
+                    data-testid={`link-${item.label.toLowerCase()}`}
+                  >
+                    {item.label}
+                  </NavigationMenuLink>
                 </NavigationMenuItem>
               ))}
               
@@ -93,11 +93,13 @@ export default function Header() {
                           <ul className="space-y-2">
                             {category.items.map((service) => (
                               <li key={service.href}>
-                                <Link href={service.href} data-testid={`link-service-${service.label.toLowerCase().replace(/\s+/g, '-')}`}>
-                                  <NavigationMenuLink className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                                    {service.label}
-                                  </NavigationMenuLink>
-                                </Link>
+                                <NavigationMenuLink 
+                                  href={service.href}
+                                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                                  data-testid={`link-service-${service.label.toLowerCase().replace(/\s+/g, '-')}`}
+                                >
+                                  {service.label}
+                                </NavigationMenuLink>
                               </li>
                             ))}
                           </ul>
@@ -105,11 +107,13 @@ export default function Header() {
                       ))}
                     </div>
                     <div className="mt-6 pt-4 border-t">
-                      <Link href="/services" data-testid="link-all-services">
-                        <NavigationMenuLink className="text-sm font-medium text-primary hover:text-accent transition-colors">
-                          View All Services →
-                        </NavigationMenuLink>
-                      </Link>
+                      <NavigationMenuLink 
+                        href="/services"
+                        className="text-sm font-medium text-primary hover:text-accent transition-colors"
+                        data-testid="link-all-services"
+                      >
+                        View All Services →
+                      </NavigationMenuLink>
                     </div>
                   </div>
                 </NavigationMenuContent>
