@@ -45,9 +45,11 @@ export default function ServiceDetail() {
             <p className="text-muted-foreground mb-6">
               The service you're looking for doesn't exist or has been removed.
             </p>
-            <Link href="/services" data-testid="link-back-to-services">
-              <Button>Back to Services</Button>
-            </Link>
+            <Button asChild>
+              <Link href="/services" data-testid="link-back-to-services">
+                Back to Services
+              </Link>
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -58,12 +60,12 @@ export default function ServiceDetail() {
     <div className="min-h-screen bg-background">
       {/* Breadcrumb */}
       <div className="container mx-auto px-4 py-8">
-        <Link href="/services" data-testid="link-back-to-services">
-          <Button variant="ghost" className="mb-6">
+        <Button asChild variant="ghost" className="mb-6">
+          <Link href="/services" data-testid="link-back-to-services">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Services
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
 
       {/* Service Details */}

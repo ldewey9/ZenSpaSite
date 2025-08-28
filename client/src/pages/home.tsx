@@ -87,11 +87,11 @@ export default function Home() {
           )}
 
           <div className="text-center mt-12">
-            <Link href="/services" data-testid="link-view-all-services">
-              <Button variant="ghost" className="text-primary hover:text-accent font-medium text-lg">
+            <Button asChild variant="ghost" className="text-primary hover:text-accent font-medium text-lg">
+              <Link href="/services" data-testid="link-view-all-services">
                 View All Services <ArrowRight className="w-5 h-5 ml-2" />
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
