@@ -305,7 +305,7 @@ export class MemStorage implements IStorage {
       featured: insertService.featured || "false",
       price: insertService.price || null,
       specialOffer: insertService.specialOffer || null,
-      benefits: insertService.benefits || [] as string[],
+      benefits: (insertService.benefits as string[]) || [],
       bookingUrl: insertService.bookingUrl || null
     };
     this.services.set(id, service);
