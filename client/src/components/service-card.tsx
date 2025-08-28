@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Clock, DollarSign } from "lucide-react";
 import type { Service } from "@shared/schema";
 
 interface ServiceCardProps {
@@ -37,15 +37,42 @@ export default function ServiceCard({ service, featured = false }: ServiceCardPr
             <h3 className="text-xl font-semibold" data-testid={`text-service-title-${service.id}`}>
               {service.title}
             </h3>
-            {service.price && (
+            {service.price && service.price > 0 && (
               <span className="text-lg font-bold text-primary" data-testid={`text-service-price-${service.id}`}>
                 ${service.price}
               </span>
             )}
           </div>
           
+          {/* Category and Duration Info */}
+          <div className="flex flex-wrap gap-2 mb-3">
+            <Badge variant="outline" className="text-xs">
+              {service.category}
+            </Badge>
+            {service.subcategory && service.subcategory !== service.category && (
+              <Badge variant="secondary" className="text-xs">
+                {service.subcategory}
+              </Badge>
+            )}
+          </div>
+          
+          <div className="flex items-center gap-4 mb-4 text-sm text-muted-foreground">
+            {service.duration && service.duration > 0 && (
+              <div className="flex items-center gap-1">
+                <Clock className="w-4 h-4" />
+                <span>{service.duration} min</span>
+              </div>
+            )}
+            {service.price && service.price > 0 && (
+              <div className="flex items-center gap-1">
+                <DollarSign className="w-4 h-4" />
+                <span>${service.price}</span>
+              </div>
+            )}
+          </div>
+          
           <p className="text-muted-foreground mb-4" data-testid={`text-service-description-${service.id}`}>
-            {service.shortDescription}
+            {service.shortDescription || service.longDescription || "Professional healthcare service"}
           </p>
           
           {service.specialOffer && (

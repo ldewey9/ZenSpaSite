@@ -3,44 +3,64 @@ import { useQuery } from "@tanstack/react-query";
 import ServiceCard from "@/components/service-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Search } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
+import { Search, Clock, DollarSign } from "lucide-react";
 import type { Service } from "@shared/schema";
 
 export default function Services() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
 
   const { data: services, isLoading } = useQuery<Service[]>({
     queryKey: ["/api/services"],
   });
 
-  const categories = [
-    "all",
-    "Regenerative Medicine",
-    "Hormone Therapy",
-    "Mental Health",
-    "Aesthetic Medicine",
-    "Weight Management",
-    "Women's Health",
-    "Musculoskeletal Health",
-    "Nutritional Medicine",
-    "Wellness Therapy",
-    "Diagnostic Testing"
-  ];
+  // Extract unique categories and subcategories from services
+  const categoryData = services ? services.reduce((acc, service) => {
+    const category = service.category;
+    if (!acc[category]) {
+      acc[category] = new Set();
+    }
+    // Add subcategory if it exists and is different from category
+    if (service.subcategory && service.subcategory !== category) {
+      acc[category].add(service.subcategory);
+    }
+    return acc;
+  }, {} as Record<string, Set<string>>) : {};
+
+  const categories = services ? ["all", ...Object.keys(categoryData).sort()] : ["all"];
+  const subcategories = selectedCategory !== "all" && categoryData[selectedCategory] 
+    ? ["all", ...Array.from(categoryData[selectedCategory]).sort()] 
+    : ["all"];
 
   const filteredServices = services?.filter((service) => {
     const matchesSearch = service.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         service.shortDescription.toLowerCase().includes(searchTerm.toLowerCase());
+                         (service.shortDescription || "").toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         (service.longDescription || "").toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "all" || service.category === selectedCategory;
-    return matchesSearch && matchesCategory;
+    const matchesSubcategory = selectedSubcategory === "all" || service.subcategory === selectedSubcategory;
+    return matchesSearch && matchesCategory && matchesSubcategory;
   });
+
+  // Reset subcategory when category changes
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    setSelectedSubcategory("all");
+  };
+
+  // Get services count by category for badges
+  const getCategoryCount = (category: string) => {
+    if (category === "all") return services?.length || 0;
+    return services?.filter(service => service.category === category).length || 0;
+  };
+
+  // Get services by category for display
+  const getServicesByCategory = (category: string) => {
+    if (category === "all") return services || [];
+    return services?.filter(service => service.category === category) || [];
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -58,8 +78,8 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Filters */}
-      <section className="py-8 bg-card border-b">
+      {/* Search Bar */}
+      <section className="py-6 bg-card/50">
         <div className="container mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
             <div className="relative flex-1 max-w-md">
@@ -73,39 +93,25 @@ export default function Services() {
               />
             </div>
             
-            <div className="flex items-center gap-4">
-              <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                <SelectTrigger className="w-64" data-testid="select-category-filter">
-                  <SelectValue placeholder="Select category" />
-                </SelectTrigger>
-                <SelectContent>
-                  {categories.map((category) => (
-                    <SelectItem key={category} value={category} data-testid={`option-category-${category.toLowerCase().replace(/\s+/g, '-')}`}>
-                      {category === "all" ? "All Categories" : category}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-              
-              {(searchTerm || selectedCategory !== "all") && (
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    setSearchTerm("");
-                    setSelectedCategory("all");
-                  }}
-                  data-testid="button-clear-filters"
-                >
-                  Clear Filters
-                </Button>
-              )}
-            </div>
+            {(searchTerm || selectedCategory !== "all" || selectedSubcategory !== "all") && (
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setSearchTerm("");
+                  setSelectedCategory("all");
+                  setSelectedSubcategory("all");
+                }}
+                data-testid="button-clear-filters"
+              >
+                Clear Filters
+              </Button>
+            )}
           </div>
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-20">
+      {/* Category Navigation & Services */}
+      <section className="py-12">
         <div className="container mx-auto px-4">
           {isLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -118,44 +124,98 @@ export default function Services() {
                 </div>
               ))}
             </div>
-          ) : filteredServices && filteredServices.length > 0 ? (
-            <>
-              <div className="mb-8">
-                <p className="text-muted-foreground" data-testid="text-results-count">
-                  Showing {filteredServices.length} service{filteredServices.length !== 1 ? 's' : ''}
-                  {selectedCategory !== "all" && ` in ${selectedCategory}`}
-                  {searchTerm && ` matching "${searchTerm}"`}
-                </p>
-              </div>
-              
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {filteredServices.map((service) => (
-                  <ServiceCard 
-                    key={service.id} 
-                    service={service} 
-                    featured={service.featured === "true"} 
-                  />
-                ))}
-              </div>
-            </>
           ) : (
-            <div className="text-center py-16">
-              <h3 className="text-2xl font-semibold mb-4" data-testid="text-no-results-title">
-                No services found
-              </h3>
-              <p className="text-muted-foreground mb-8">
-                Try adjusting your search terms or filters
-              </p>
-              <Button
-                onClick={() => {
-                  setSearchTerm("");
-                  setSelectedCategory("all");
-                }}
-                data-testid="button-reset-search"
-              >
-                View All Services
-              </Button>
-            </div>
+            <Tabs value={selectedCategory} onValueChange={handleCategoryChange} className="w-full">
+              <TabsList className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 xl:grid-cols-8 gap-2 h-auto p-2 bg-card/50">
+                {categories.map((category) => {
+                  const count = getCategoryCount(category);
+                  return (
+                    <TabsTrigger 
+                      key={category} 
+                      value={category} 
+                      className="flex flex-col items-center gap-1 p-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                      data-testid={`tab-category-${category.toLowerCase().replace(/\s+/g, '-')}`}
+                    >
+                      <span className="text-sm font-medium truncate max-w-full">
+                        {category === "all" ? "All Services" : category.replace(/EVEXIPEL/g, "").trim()}
+                      </span>
+                      <Badge variant="secondary" className="text-xs px-2 py-0">
+                        {count}
+                      </Badge>
+                    </TabsTrigger>
+                  );
+                })}
+              </TabsList>
+
+              {categories.map((category) => (
+                <TabsContent key={category} value={category} className="mt-8">
+                  {/* Subcategory Filter */}
+                  {category !== "all" && subcategories.length > 1 && (
+                    <div className="mb-8">
+                      <h3 className="text-lg font-semibold mb-4">Filter by Subcategory:</h3>
+                      <div className="flex flex-wrap gap-2">
+                        {subcategories.map((subcategory) => (
+                          <Button
+                            key={subcategory}
+                            variant={selectedSubcategory === subcategory ? "default" : "outline"}
+                            size="sm"
+                            onClick={() => setSelectedSubcategory(subcategory)}
+                            data-testid={`button-subcategory-${subcategory.toLowerCase().replace(/\s+/g, '-')}`}
+                          >
+                            {subcategory === "all" ? "All" : subcategory}
+                          </Button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Results Count */}
+                  <div className="mb-6">
+                    <p className="text-muted-foreground" data-testid="text-results-count">
+                      Showing {filteredServices?.length || 0} service{(filteredServices?.length || 0) !== 1 ? 's' : ''}
+                      {selectedCategory !== "all" && ` in ${selectedCategory}`}
+                      {selectedSubcategory !== "all" && ` > ${selectedSubcategory}`}
+                      {searchTerm && ` matching "${searchTerm}"`}
+                    </p>
+                  </div>
+
+                  {/* Services Grid */}
+                  {filteredServices && filteredServices.length > 0 ? (
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                      {filteredServices.map((service) => (
+                        <ServiceCard 
+                          key={service.id} 
+                          service={service} 
+                          featured={service.featured === "true"} 
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="text-center py-16">
+                      <h3 className="text-2xl font-semibold mb-4" data-testid="text-no-results-title">
+                        No services found
+                      </h3>
+                      <p className="text-muted-foreground mb-8">
+                        {searchTerm 
+                          ? "Try adjusting your search terms or explore other categories" 
+                          : "No services available in this category"}
+                      </p>
+                      {searchTerm && (
+                        <Button
+                          onClick={() => {
+                            setSearchTerm("");
+                            setSelectedSubcategory("all");
+                          }}
+                          data-testid="button-reset-search"
+                        >
+                          Clear Search
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </TabsContent>
+              ))}
+            </Tabs>
           )}
         </div>
       </section>
