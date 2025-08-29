@@ -46,7 +46,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 249,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/hydrafacial-signature.jpg",
         benefits: ["Deep pigmentation reduction", "Acne improvement", "Fine line reduction", "LED therapy included", "Professional treatment"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -62,7 +62,7 @@ export class MemStorage implements IStorage {
         featured: "false",
         price: 149,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/hydrafacial-signature.jpg",
         benefits: ["Enhanced results", "Add-on benefits", "Professional treatment", "Skin improvement"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -78,7 +78,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 149,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/hydrafacial-signature.jpg",
         benefits: ["Natural fruit extracts", "Pigmentation lightening", "Pore minimization", "Skin smoothing", "LED therapy included"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -176,7 +176,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 139,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/hydrafacial-signature.jpg",
         benefits: ["Beauty enhancement", "Hair health", "Nail strength", "Skin glow", "Glutathione antioxidants"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -274,7 +274,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 349,
         specialOffer: "Microneedling with FREE Berry Chemical Peel - $249 (Save $150)",
-        image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/morpheus8-face.jpg",
         benefits: ["Collagen stimulation", "Improved skin texture", "Fine line reduction", "Enhanced absorption", "Natural healing"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -290,7 +290,7 @@ export class MemStorage implements IStorage {
         featured: "false",
         price: 249,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/morpheus8-face.jpg",
         benefits: ["Face and neck treatment", "Collagen boost", "Texture improvement", "Extended coverage"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -306,7 +306,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 750,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/morpheus8-face.jpg",
         benefits: ["Radiofrequency technology", "Collagen increase", "Anti-aging effects", "Skin tightening", "Advanced treatment"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -322,7 +322,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 1200,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/morpheus8-face.jpg",
         benefits: ["Face and neck coverage", "Comprehensive treatment", "Three-treatment package", "Advanced technology"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -338,7 +338,7 @@ export class MemStorage implements IStorage {
         featured: "false",
         price: 600,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/morpheus8-face.jpg",
         benefits: ["Small area treatment", "Body contouring", "Skin tightening", "Radiofrequency"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -388,7 +388,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 175,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/hydrafacial-signature.jpg",
         benefits: ["Deep cleansing", "Extraction", "Hydration", "Antioxidant boost", "Immediate results"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -404,7 +404,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 239,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/hydrafacial-deluxe.jpg",
         benefits: ["Enhanced treatment", "Targeted boosters", "LED therapy", "Customized care", "Advanced results"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -420,7 +420,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 275,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/hydrafacial-platinum.jpg",
         benefits: ["Ultimate experience", "Lymphatic drainage", "Chemical peel", "Complete treatment", "Premium results"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -488,7 +488,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 500,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/empowerrf-morpheus8v.jpg",
         benefits: ["ED treatment", "Painless procedure", "Shockwave therapy", "Package deal", "Men's health"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -504,7 +504,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 500,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/empowerrf-morpheus8v.jpg",
         benefits: ["Sexual wellness", "Women's health", "Enhanced intimacy", "Package deal", "Non-invasive"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -520,7 +520,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 157,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/empowerrf-morpheus8v.jpg",
         benefits: ["Intimate wellness", "Radiofrequency technology", "Comfortable treatment", "Series recommended", "Non-invasive"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -536,7 +536,7 @@ export class MemStorage implements IStorage {
         featured: "true",
         price: 400,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/empowerrf-morpheus8v.jpg",
         benefits: ["Vaginal rejuvenation", "Microneedling technology", "Comprehensive treatment", "Improved comfort", "Series package"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -552,7 +552,7 @@ export class MemStorage implements IStorage {
         featured: "false",
         price: 100,
         specialOffer: "Deposit applies to treatment",
-        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/empowerrf-morpheus8v.jpg",
         benefits: ["Professional consultation", "Women's health focus", "Treatment planning", "Deposit credit"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -568,7 +568,7 @@ export class MemStorage implements IStorage {
         featured: "false",
         price: 100,
         specialOffer: "Deposit applies to treatment",
-        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/empowerrf-morpheus8v.jpg",
         benefits: ["Men's health consultation", "Professional assessment", "Treatment planning", "Deposit credit"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
@@ -584,7 +584,7 @@ export class MemStorage implements IStorage {
         featured: "false",
         price: 275,
         specialOffer: null,
-        image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
+        image: "/src/assets/services/empowerrf-morpheus8v.jpg",
         benefits: ["Pelvic floor strengthening", "EMS technology", "Incontinence treatment", "Series recommended", "Non-invasive"] as string[],
         bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
       },
