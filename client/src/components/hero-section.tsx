@@ -11,12 +11,6 @@ export default function HeroSection() {
     <section className="hero-bg py-20 lg:py-32">
       <div className="container mx-auto px-4">
         <div className="max-w-4xl mx-auto text-center">
-          <div className="mb-6">
-            <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 mb-4">
-              <Sparkles className="w-4 h-4 mr-2" />
-              Find Your Zen
-            </Badge>
-          </div>
           
           <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight fade-in" data-testid="text-hero-title">
             Regenerative and <br />

@@ -4,39 +4,39 @@
 @tailwind utilities;
 
 :root {
-  /* Moonrise Sunset Palette: #1a4146, #277272, #e8e0c8, #d3a446, #b66d2f */
-  --background: hsl(40, 32%, 85%);  /* #e8e0c8 - warm cream */
-  --foreground: hsl(186, 46%, 19%); /* #1a4146 - dark teal */
+  /* Ocean Teal Palette: #b2d8d8, #66b2b2, #008080, #006666, #004c4c */
+  --background: hsl(180, 32%, 94%);  /* #b2d8d8 - light teal background */
+  --foreground: hsl(180, 100%, 15%); /* #004c4c - deep teal */
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(186, 46%, 19%);
+  --card-foreground: hsl(180, 100%, 15%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(186, 46%, 19%);
-  --primary: hsl(180, 49%, 30%);    /* #277272 - medium teal */
+  --popover-foreground: hsl(180, 100%, 15%);
+  --primary: hsl(180, 100%, 25%);    /* #008080 - classic teal */
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(40, 32%, 85%);   /* #e8e0c8 - warm cream */
-  --secondary-foreground: hsl(186, 46%, 19%);
-  --muted: hsl(40, 25%, 80%);
-  --muted-foreground: hsl(186, 30%, 35%);
-  --accent: hsl(43, 58%, 55%);      /* #d3a446 - golden yellow */
+  --secondary: hsl(180, 32%, 85%);   /* lighter version of #b2d8d8 */
+  --secondary-foreground: hsl(180, 100%, 15%);
+  --muted: hsl(180, 25%, 88%);
+  --muted-foreground: hsl(180, 100%, 20%);
+  --accent: hsl(180, 46%, 55%);      /* #66b2b2 - medium teal */
   --accent-foreground: hsl(0, 0%, 100%);
   --destructive: hsl(0, 62%, 50%);
   --destructive-foreground: hsl(0, 0%, 100%);
-  --border: hsl(40, 25%, 75%);
-  --input: hsl(40, 25%, 75%);
-  --ring: hsl(180, 49%, 30%);
-  --chart-1: hsl(180, 49%, 30%);
-  --chart-2: hsl(43, 58%, 55%);
-  --chart-3: hsl(26, 59%, 45%);     /* #b66d2f - warm brown */
-  --chart-4: hsl(186, 46%, 19%);
-  --chart-5: hsl(40, 32%, 85%);
+  --border: hsl(180, 25%, 82%);
+  --input: hsl(180, 25%, 82%);
+  --ring: hsl(180, 100%, 25%);
+  --chart-1: hsl(180, 100%, 25%);
+  --chart-2: hsl(180, 46%, 55%);
+  --chart-3: hsl(180, 100%, 20%);    /* #006666 - dark teal */
+  --chart-4: hsl(180, 100%, 15%);
+  --chart-5: hsl(180, 32%, 85%);
   --sidebar: hsl(0, 0%, 100%);
-  --sidebar-foreground: hsl(186, 46%, 19%);
-  --sidebar-primary: hsl(180, 49%, 30%);
+  --sidebar-foreground: hsl(180, 100%, 15%);
+  --sidebar-primary: hsl(180, 100%, 25%);
   --sidebar-primary-foreground: hsl(0, 0%, 100%);
-  --sidebar-accent: hsl(40, 32%, 85%);
-  --sidebar-accent-foreground: hsl(180, 49%, 30%);
-  --sidebar-border: hsl(40, 25%, 75%);
-  --sidebar-ring: hsl(180, 49%, 30%);
+  --sidebar-accent: hsl(180, 32%, 85%);
+  --sidebar-accent-foreground: hsl(180, 100%, 25%);
+  --sidebar-border: hsl(180, 25%, 82%);
+  --sidebar-ring: hsl(180, 100%, 25%);
   --font-sans: 'Inter', 'Open Sans', sans-serif;
   --font-serif: 'Georgia', serif;
   --font-mono: 'Menlo', monospace;
@@ -54,31 +54,31 @@
 }
 
 .dark {
-  /* Dark mode using Moonrise Sunset palette */
-  --background: hsl(186, 46%, 12%);  /* darker version of #1a4146 */
-  --foreground: hsl(40, 32%, 85%);   /* #e8e0c8 - warm cream */
-  --card: hsl(186, 40%, 16%);
-  --card-foreground: hsl(40, 30%, 82%);
-  --popover: hsl(186, 40%, 16%);
-  --popover-foreground: hsl(40, 30%, 82%);
-  --primary: hsl(180, 49%, 35%);
+  /* Dark mode using Ocean Teal palette */
+  --background: hsl(180, 100%, 8%);   /* darker version of #004c4c */
+  --foreground: hsl(180, 32%, 85%);   /* light teal for text */
+  --card: hsl(180, 80%, 12%);
+  --card-foreground: hsl(180, 30%, 82%);
+  --popover: hsl(180, 80%, 12%);
+  --popover-foreground: hsl(180, 30%, 82%);
+  --primary: hsl(180, 100%, 35%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(186, 35%, 20%);
-  --secondary-foreground: hsl(40, 30%, 82%);
-  --muted: hsl(186, 25%, 25%);
-  --muted-foreground: hsl(40, 20%, 70%);
-  --accent: hsl(43, 58%, 60%);
-  --accent-foreground: hsl(186, 46%, 12%);
+  --secondary: hsl(180, 60%, 18%);
+  --secondary-foreground: hsl(180, 30%, 82%);
+  --muted: hsl(180, 50%, 22%);
+  --muted-foreground: hsl(180, 25%, 70%);
+  --accent: hsl(180, 46%, 60%);
+  --accent-foreground: hsl(180, 100%, 8%);
   --destructive: hsl(0, 62%, 50%);
   --destructive-foreground: hsl(0, 0%, 100%);
-  --border: hsl(186, 25%, 30%);
-  --input: hsl(186, 25%, 30%);
-  --ring: hsl(180, 49%, 35%);
-  --chart-1: hsl(180, 49%, 35%);
-  --chart-2: hsl(43, 58%, 60%);
-  --chart-3: hsl(26, 59%, 50%);
-  --chart-4: hsl(186, 46%, 25%);
-  --chart-5: hsl(40, 25%, 70%);
+  --border: hsl(180, 40%, 25%);
+  --input: hsl(180, 40%, 25%);
+  --ring: hsl(180, 100%, 35%);
+  --chart-1: hsl(180, 100%, 35%);
+  --chart-2: hsl(180, 46%, 60%);
+  --chart-3: hsl(180, 100%, 25%);
+  --chart-4: hsl(180, 100%, 15%);
+  --chart-5: hsl(180, 30%, 70%);
 }
 
 @layer base {
@@ -92,7 +92,7 @@
 }
 
 .hero-bg {
-  background: linear-gradient(135deg, rgba(39, 114, 114, 0.1) 0%, rgba(211, 164, 70, 0.1) 100%);
+  background: rgba(102, 178, 178, 0.1);
 }
 
 .service-card {
@@ -105,13 +105,14 @@
 }
 
 .cta-button {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  background: var(--primary);
   transition: all 0.3s ease;
 }
 
 .cta-button:hover {
+  background: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(39, 114, 114, 0.3);
+  box-shadow: 0 10px 25px rgba(0, 128, 128, 0.3);
 }
 
 .fade-in {
