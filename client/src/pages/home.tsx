@@ -124,7 +124,7 @@ export default function Home() {
                     </div>
 
                     <Button 
-                      onClick={() => window.open("https://infusezen.zenoti.com/webstorenew/services", "_blank")}
+                      onClick={() => window.open("https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3", "_blank")}
                       className="w-full cta-button text-primary-foreground"
                       data-testid={`button-offer-book-${offer.id}`}
                     >
