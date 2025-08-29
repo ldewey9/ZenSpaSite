@@ -139,15 +139,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Sync with Dynamics 365 using correct table and fields
         const services: Array<{serviceId: string, title: string, duration: number, price: number}> = 
           Array.isArray(validatedData.services) ? validatedData.services : [];
-        const dynamicsId = await dynamics365Service.createMedSpaAppointment({
+        const medSpaAppointmentId = await dynamics365Service.createMedSpaAppointment({
           customerEmail: validatedData.customerEmail,
           customerName: validatedData.customerName,
           services: services,
           appointmentDateTime: validatedData.appointmentDateTime,
         });
         
-        // Update local appointment with Dynamics ID
-        await storage.updateAppointmentDynamicsId(appointment.id, dynamicsId);
+        // Update local appointment with Dynamics med spa appointment GUID
+        await storage.updateAppointmentMedSpaId(appointment.id, medSpaAppointmentId);
         
         // Clear the cart after successful booking
         if (validatedData.sessionId) {
@@ -156,7 +156,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         res.json({ 
           ...appointment, 
-          dynamicsId, 
+          medSpaAppointmentId, 
           syncedToDynamics: "true",
           cartCleared: true
         });

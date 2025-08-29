@@ -90,7 +90,8 @@ export const cartItems = pgTable("cart_items", {
 // Appointments Schema for Dynamics 365 sync
 export const appointments = pgTable("appointments", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  dynamicsId: text("dynamics_id"), // Dynamics 365 appointment ID
+  dynamicsId: text("dynamics_id"), // Dynamics 365 appointment ID (legacy)
+  medSpaAppointmentId: varchar("medspa_appointment_id"), // Dynamics 365 med spa appointment GUID
   sessionId: text("session_id"), // Cart session ID for clearing cart
   customerName: text("customer_name").notNull(),
   customerEmail: text("customer_email").notNull(),

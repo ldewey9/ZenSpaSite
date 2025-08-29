@@ -30,6 +30,7 @@ export interface IStorage {
   createAppointment(appointment: InsertAppointment): Promise<Appointment>;
   getAppointment(id: string): Promise<Appointment | undefined>;
   updateAppointmentDynamicsId(id: string, dynamicsId: string): Promise<void>;
+  updateAppointmentMedSpaId(id: string, medSpaAppointmentId: string): Promise<void>;
   updateAppointment(id: string, updates: Partial<InsertAppointment>): Promise<Appointment | undefined>;
   
   // User contact operations
@@ -853,6 +854,14 @@ export class MemStorage implements IStorage {
     if (appointment) {
       appointment.dynamicsId = dynamicsId;
       appointment.syncedToDynamics = "true";
+      this.appointments.set(id, appointment);
+    }
+  }
+
+  async updateAppointmentMedSpaId(id: string, medSpaAppointmentId: string): Promise<void> {
+    const appointment = this.appointments.get(id);
+    if (appointment) {
+      appointment.medSpaAppointmentId = medSpaAppointmentId;
       this.appointments.set(id, appointment);
     }
   }
