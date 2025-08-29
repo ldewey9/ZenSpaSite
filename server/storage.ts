@@ -907,12 +907,7 @@ export class DatabaseStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await db
       .insert(users)
-      .values({
-        ...insertUser,
-        id: randomUUID(),
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      })
+      .values(insertUser)
       .returning();
     return user;
   }
@@ -935,8 +930,13 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(services).where(eq(services.featured, "true"));
   }
 
-  async addService(service: InsertService): Promise<Service> {
-    const [newService] = await db.insert(services).values(service).returning();
+  async getServicesWithSpecialOffers(): Promise<Service[]> {
+    return await db.select().from(services).where(eq(services.specialOffer, "true"));
+  }
+
+  async createService(service: InsertService): Promise<Service> {
+    const serviceWithId = { ...service, id: randomUUID() };
+    const [newService] = await db.insert(services).values(serviceWithId).returning();
     return newService;
   }
 
@@ -945,75 +945,70 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(specialOffers);
   }
 
-  async getSpecialOfferById(id: string): Promise<SpecialOffer | undefined> {
-    const [offer] = await db.select().from(specialOffers).where(eq(specialOffers.id, id));
-    return offer || undefined;
-  }
-
   async getFeaturedSpecialOffers(): Promise<SpecialOffer[]> {
-    return await db.select().from(specialOffers).where(eq(specialOffers.featured, true));
+    return await db.select().from(specialOffers).where(eq(specialOffers.featured, "true"));
   }
 
-  async getSpecialOffersByService(serviceId: string): Promise<SpecialOffer[]> {
-    return await db.select().from(specialOffers).where(eq(specialOffers.serviceId, serviceId));
-  }
-
-  async addSpecialOffer(offer: InsertSpecialOffer): Promise<SpecialOffer> {
-    const [newOffer] = await db.insert(specialOffers).values(offer).returning();
+  async createSpecialOffer(offer: InsertSpecialOffer): Promise<SpecialOffer> {
+    const offerWithId = { ...offer, id: randomUUID() };
+    const [newOffer] = await db.insert(specialOffers).values(offerWithId).returning();
     return newOffer;
   }
 
   // Cart operations
-  async getCartItems(userId: string): Promise<CartItem[]> {
-    return await db.select().from(cartItems).where(eq(cartItems.userId, userId));
+  async getCartItems(sessionId: string): Promise<CartItem[]> {
+    return await db.select().from(cartItems).where(eq(cartItems.sessionId, sessionId));
   }
 
-  async addCartItem(item: InsertCartItem): Promise<CartItem> {
-    const [newItem] = await db.insert(cartItems).values({
-      ...item,
-      id: randomUUID(),
-      createdAt: new Date(),
-    }).returning();
+  async addToCart(cartItem: InsertCartItem): Promise<CartItem> {
+    const [newItem] = await db.insert(cartItems).values(cartItem).returning();
     return newItem;
   }
 
-  async removeCartItem(id: string): Promise<void> {
-    await db.delete(cartItems).where(eq(cartItems.id, id));
+  async removeFromCart(sessionId: string, serviceId: string): Promise<void> {
+    await db.delete(cartItems).where(eq(cartItems.sessionId, sessionId));
   }
 
-  async clearCart(userId: string): Promise<void> {
-    await db.delete(cartItems).where(eq(cartItems.userId, userId));
+  async clearCart(sessionId: string): Promise<void> {
+    await db.delete(cartItems).where(eq(cartItems.sessionId, sessionId));
   }
 
   // Appointment operations
-  async getUserAppointments(userId: string): Promise<Appointment[]> {
-    return await db.select().from(appointments).where(eq(appointments.userId, userId));
+  async createAppointment(appointment: InsertAppointment): Promise<Appointment> {
+    const [newAppointment] = await db.insert(appointments).values(appointment).returning();
+    return newAppointment;
   }
 
-  async getAppointmentById(id: string): Promise<Appointment | undefined> {
+  async getAppointment(id: string): Promise<Appointment | undefined> {
     const [appointment] = await db.select().from(appointments).where(eq(appointments.id, id));
     return appointment || undefined;
   }
 
-  async createAppointment(appointment: InsertAppointment): Promise<Appointment> {
-    const [newAppointment] = await db.insert(appointments).values({
-      ...appointment,
-      id: randomUUID(),
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    }).returning();
-    return newAppointment;
+  async getUserAppointments(userEmail: string): Promise<Appointment[]> {
+    return await db.select().from(appointments).where(eq(appointments.customerEmail, userEmail));
+  }
+
+  async updateAppointmentDynamicsId(id: string, dynamicsId: string): Promise<void> {
+    await db.update(appointments).set({ dynamicsId }).where(eq(appointments.id, id));
+  }
+
+  async updateAppointmentMedSpaId(id: string, medSpaAppointmentId: string): Promise<void> {
+    await db.update(appointments).set({ medSpaAppointmentId }).where(eq(appointments.id, id));
   }
 
   async updateAppointment(id: string, updates: Partial<InsertAppointment>): Promise<Appointment | undefined> {
     const [updatedAppointment] = await db
       .update(appointments)
-      .set({ ...updates, updatedAt: new Date() })
+      .set(updates)
       .where(eq(appointments.id, id))
       .returning();
     return updatedAppointment || undefined;
   }
+
+  // User contact operations
+  async updateUserContactId(userId: string, contactId: string): Promise<void> {
+    await db.update(users).set({ contactId }).where(eq(users.id, userId));
+  }
 }
 
-// For now, use MemStorage - will migrate to DatabaseStorage later
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
