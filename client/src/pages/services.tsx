@@ -138,22 +138,22 @@ export default function Services() {
                         flex flex-col items-center gap-2 p-4 rounded-lg transition-all duration-200 
                         border-2 min-h-[80px] shadow-sm hover:shadow-md transform hover:scale-[1.02]
                         ${isActive 
-                          ? 'bg-primary text-primary-foreground border-primary shadow-lg scale-[1.02]' 
+                          ? 'bg-background/80 text-foreground border-primary shadow-lg scale-[1.02]' 
                           : 'bg-background/80 hover:bg-card border-border hover:border-primary/30'
                         }
                       `}
                       data-testid={`tab-category-${category.toLowerCase().replace(/\s+/g, '-')}`}
                     >
                       <span className={`text-sm font-semibold text-center leading-tight ${
-                        isActive ? 'text-primary-foreground' : 'text-foreground'
+                        isActive ? 'text-foreground' : 'text-foreground'
                       }`}>
                         {category === "all" ? "All Services" : category.replace(/EVEXIPEL/g, "").trim()}
                       </span>
                       <Badge 
-                        variant={isActive ? "secondary" : "outline"} 
+                        variant={isActive ? "outline" : "outline"} 
                         className={`text-xs px-2 py-1 font-medium ${
                           isActive 
-                            ? 'bg-primary-foreground/20 text-primary-foreground border-primary-foreground/30' 
+                            ? 'bg-primary/10 text-primary border-primary' 
                             : 'bg-primary/10 text-primary border-primary/30'
                         }`}
                       >
