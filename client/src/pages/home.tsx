@@ -54,7 +54,6 @@ export default function Home() {
   return (
     <div>
       <HeroSection />
-
       {/* Featured Services Section */}
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4">
@@ -87,7 +86,7 @@ export default function Home() {
               ))}
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 pt-[25px] pb-[25px]">
               {featuredServices?.map((service) => (
                 <ServiceCard key={service.id} service={service} featured />
               ))}
@@ -97,7 +96,6 @@ export default function Home() {
 
         </div>
       </section>
-
       {/* Additional Services */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
@@ -125,7 +123,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Mission & Values */}
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4">
@@ -176,7 +173,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Special Offers */}
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
