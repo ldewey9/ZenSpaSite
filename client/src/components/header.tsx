@@ -49,7 +49,7 @@ export default function Header() {
 
   const handleBookNow = () => {
     // TODO: Integrate with Power Pages booking portal
-    window.open("https://infusezen.zenoti.com/webstorenew/services", "_blank");
+    window.open("https://infusezenbooking.powerappsportals.com/AllServices/?locationId=null&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3", "_blank");
   };
 
   return (
