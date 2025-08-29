@@ -78,37 +78,6 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Search Bar */}
-      <section className="py-6 bg-card/50">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col lg:flex-row gap-4 items-center justify-between">
-            <div className="relative flex-1 max-w-md">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-              <Input
-                placeholder="Search services..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
-                data-testid="input-search-services"
-              />
-            </div>
-            
-            {(searchTerm || selectedCategory !== "all" || selectedSubcategory !== "all") && (
-              <Button
-                variant="ghost"
-                onClick={() => {
-                  setSearchTerm("");
-                  setSelectedCategory("all");
-                  setSelectedSubcategory("all");
-                }}
-                data-testid="button-clear-filters"
-              >
-                Clear Filters
-              </Button>
-            )}
-          </div>
-        </div>
-      </section>
 
       {/* Category Navigation & Services */}
       <section className="py-12">
