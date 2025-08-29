@@ -114,7 +114,7 @@ export default function Checkout() {
           variant: "destructive",
         });
         setTimeout(() => {
-          window.location.href = "/api/login";
+          window.location.href = "/auth";
         }, 1500);
         return;
       }
@@ -158,7 +158,7 @@ export default function Checkout() {
               className="w-full bg-teal-600 hover:bg-teal-700 text-white"
               data-testid="button-login"
             >
-              <a href="/api/login">Log In / Create Account</a>
+              <Link href="/auth">Log In / Create Account</Link>
             </Button>
             <Link href="/services">
               <Button variant="outline" className="w-full" data-testid="button-continue-browsing">

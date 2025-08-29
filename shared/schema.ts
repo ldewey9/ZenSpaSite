@@ -59,7 +59,7 @@ export const insertUserSchema = createInsertSchema(users).pick({
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 
-// Session storage table for Replit Auth
+// Session storage table for custom auth
 export const sessions = pgTable(
   "sessions",
   {
@@ -69,20 +69,6 @@ export const sessions = pgTable(
   },
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
-
-// Update users table for Replit Auth compatibility
-export const authUsers = pgTable("auth_users", {
-  id: varchar("id").primaryKey(),
-  email: varchar("email").unique(),
-  firstName: varchar("first_name"),
-  lastName: varchar("last_name"),
-  profileImageUrl: varchar("profile_image_url"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
-
-export type UpsertUser = typeof authUsers.$inferInsert;
-export type AuthUser = typeof authUsers.$inferSelect;
 
 // Booking Cart Schema
 export const cartItems = pgTable("cart_items", {

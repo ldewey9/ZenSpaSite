@@ -174,11 +174,19 @@ export default function Header() {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem asChild>
-                      <a href="/api/logout" data-testid="link-logout">
-                        <LogOut className="h-4 w-4 mr-2" />
-                        Log Out
-                      </a>
+                    <DropdownMenuItem 
+                      onClick={async () => {
+                        try {
+                          await fetch("/api/logout", { method: "POST" });
+                          window.location.reload();
+                        } catch (error) {
+                          console.error("Logout failed:", error);
+                        }
+                      }}
+                      data-testid="link-logout"
+                    >
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Log Out
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -189,7 +197,7 @@ export default function Header() {
                   className="hidden md:flex"
                   data-testid="button-login-header"
                 >
-                  <a href="/api/login">Log In</a>
+                  <Link href="/auth">Log In</Link>
                 </Button>
               )}
             </>
@@ -275,13 +283,20 @@ export default function Header() {
                             My Appointments
                           </span>
                         </Link>
-                        <a 
-                          href="/api/logout"
-                          className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                        <button 
+                          onClick={async () => {
+                            try {
+                              await fetch("/api/logout", { method: "POST" });
+                              window.location.reload();
+                            } catch (error) {
+                              console.error("Logout failed:", error);
+                            }
+                          }}
+                          className="text-sm text-muted-foreground hover:text-primary transition-colors text-left"
                           data-testid="mobile-link-logout"
                         >
                           Log Out
-                        </a>
+                        </button>
                       </div>
                     ) : (
                       <Button 
@@ -291,7 +306,7 @@ export default function Header() {
                         onClick={() => setIsOpen(false)}
                         data-testid="mobile-button-login"
                       >
-                        <a href="/api/login">Log In</a>
+                        <Link href="/auth">Log In</Link>
                       </Button>
                     )}
                   </>
