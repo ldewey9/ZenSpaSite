@@ -228,19 +228,14 @@ export class Dynamics365Service {
 
       // First, find or create customer by email
       const customerId = await this.findOrCreateCustomer(appointmentData.customerEmail, appointmentData.customerName);
-      
-      // Find service by name
-      const serviceId = await this.findServiceByName(appointmentData.services[0]?.title || '');
 
       const medSpaAppointment = {
-        'spa_customerid@odata.bind': `/contacts(${customerId})`,
-        'spa_serviceid@odata.bind': `/spa_service(${serviceId})`,
         spa_starttimecalendar: appointmentStart.toISOString(),
         spa_endtimecalendar: appointmentEnd.toISOString(),
         spa_appointmentstatus: 1, // Pending status
       };
 
-      const result = await this.makeApiRequest('spa_medspaappointment', {
+      const result = await this.makeApiRequest('spa_medspaappointments', {
         method: 'POST',
         headers: {
           'Prefer': 'return=representation'
