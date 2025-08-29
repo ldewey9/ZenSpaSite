@@ -233,24 +233,14 @@ export class Dynamics365Service {
       const serviceId = await this.findServiceByName(appointmentData.services[0]?.title || '');
 
       const medSpaAppointment = {
-        spa_name: `${appointmentData.customerName} - ${appointmentData.services.map(s => s.title).join(', ')}`,
-        spa_date: appointmentStart.toISOString().split('T')[0],
-        spa_starttime: `${appointmentStart.getHours()}:${appointmentStart.getMinutes().toString().padStart(2, '0')}`,
-        spa_endtime: `${appointmentEnd.getHours()}:${appointmentEnd.getMinutes().toString().padStart(2, '0')}`,
+        'spa_customerid@odata.bind': `/contacts(${customerId})`,
+        'spa_serviceid@odata.bind': `/spa_service(${serviceId})`,
         spa_starttimecalendar: appointmentStart.toISOString(),
         spa_endtimecalendar: appointmentEnd.toISOString(),
-        spa_totalprice: appointmentData.services.reduce((sum, s) => sum + s.price, 0) / 100, // Convert cents to dollars
         spa_appointmentstatus: 1, // Pending status
-        statecode: 0, // Active
-        statuscode: 1, // Active
-        spa_totalduration: totalDuration,
-        // Link to customer if we have a valid customer ID
-        ...(customerId && { 'spa_customerid@odata.bind': `/contacts(${customerId})` }),
-        // Link to service
-        ...(serviceId && { 'spa_serviceid@odata.bind': `/spa_service(${serviceId})` }),
       };
 
-      const result = await this.makeApiRequest('spa_medspaappointments', {
+      const result = await this.makeApiRequest('spa_medspaappointment', {
         method: 'POST',
         headers: {
           'Prefer': 'return=representation'
