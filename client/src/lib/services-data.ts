@@ -32,4 +32,4 @@ export interface ServiceInfo {
 }
 
 // Booking URL for all services
-export const BOOKING_URL = "https://infusezen.zenoti.com/webstorenew/services";
+export const BOOKING_URL = "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3";
