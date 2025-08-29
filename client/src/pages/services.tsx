@@ -144,7 +144,7 @@ export default function Services() {
                       `}
                       data-testid={`tab-category-${category.toLowerCase().replace(/\s+/g, '-')}`}
                     >
-                      <span className={`text-sm font-semibold text-center leading-tight ${
+                      <span className={`text-sm font-semibold text-center leading-tight whitespace-normal break-words ${
                         isActive ? 'text-foreground' : 'text-foreground'
                       }`}>
                         {category === "all" ? "All Services" : category.replace(/EVEXIPEL/g, "").trim()}
