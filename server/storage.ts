@@ -46,7 +46,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Increased energy levels", "Enhanced immune function", "Improved hydration", "Better nutrient absorption", "Faster recovery"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "epigenetic-hair-analysis",
@@ -62,7 +62,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Personalized health insights", "Nutritional optimization", "Environmental sensitivity detection", "Customized wellness plan", "Genetic predisposition awareness"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "bioidentical-hormone-replacement",
@@ -78,7 +78,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Improved energy and mood", "Better sleep quality", "Enhanced cognitive function", "Increased libido", "Reduced menopause symptoms"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "ketamine-therapy",
@@ -94,7 +94,7 @@ export class MemStorage implements IStorage {
         specialOffer: "Package of 6 treatments with first booster FREE ($350 value)",
         image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Rapid depression relief", "Anxiety reduction", "PTSD symptom improvement", "Chronic pain management", "Neuroplasticity enhancement"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "morpheus8",
@@ -110,7 +110,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Skin tightening", "Wrinkle reduction", "Improved skin texture", "Collagen stimulation", "Minimal downtime"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "medical-weight-loss",
@@ -126,7 +126,7 @@ export class MemStorage implements IStorage {
         specialOffer: "Complimentary consultation available",
         image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Personalized treatment plans", "Medical supervision", "Sustainable results", "Nutritional guidance", "Ongoing support"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "vaginal-rejuvenation",
@@ -142,7 +142,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Improved intimate comfort", "Enhanced sensation", "Reduced incontinence", "Increased confidence", "Non-surgical approach"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "hydrafacial-signature",
@@ -158,7 +158,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Deep cleansing", "Extraction", "Hydration", "Antioxidant boost", "Immediate results"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "prp-therapy",
@@ -174,7 +174,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Natural healing", "Tissue regeneration", "Improved skin texture", "Reduced inflammation", "Long-lasting results"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "microneedling",
@@ -190,7 +190,7 @@ export class MemStorage implements IStorage {
         specialOffer: "Microneedling with FREE Berry Chemical Peel - $249 (Save $150)",
         image: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Improved skin texture", "Reduced fine lines", "Enhanced product absorption", "Minimal downtime", "Natural collagen boost"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "b12-energy-shot",
@@ -206,7 +206,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Enhanced energy", "Immune support", "Better mood", "Improved metabolism", "Quick absorption"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "advanced-glow-peel",
@@ -222,7 +222,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1552693673-1bf958298935?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Deep exfoliation", "Pigmentation reduction", "Acne improvement", "Fine line reduction", "LED therapy included"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       },
       {
         id: "medical-card-new",
@@ -238,7 +238,7 @@ export class MemStorage implements IStorage {
         specialOffer: null,
         image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=400",
         benefits: ["Immune system boost", "Detoxification support", "Enhanced circulation", "Anti-aging effects", "Increased energy"] as string[],
-        bookingUrl: "https://infusezen.zenoti.com/webstorenew/services"
+        bookingUrl: "https://infusezenbooking.powerappsportals.com/AllServices/?locationId=1aef3642-4a2f-f011-8c4e-000d3a3bef2e&activeCategoryId=e7c4474a-b32a-f011-8c4e-000d3a36c3c3"
       }
     ];
 
