@@ -233,21 +233,35 @@ export class Dynamics365Service {
       const serviceId = await this.findServiceByName(appointmentData.services[0]?.title || '');
 
       const medSpaAppointment = {
-        spa_customerid: customerId, // Lookup to customer
-        spa_serviceid: serviceId, // Lookup to service
+        spa_name: `${appointmentData.customerName} - ${appointmentData.services.map(s => s.title).join(', ')}`,
+        spa_date: appointmentStart.toISOString().split('T')[0],
+        spa_starttime: `${appointmentStart.getHours()}:${appointmentStart.getMinutes().toString().padStart(2, '0')}`,
+        spa_endtime: `${appointmentEnd.getHours()}:${appointmentEnd.getMinutes().toString().padStart(2, '0')}`,
         spa_starttimecalendar: appointmentStart.toISOString(),
         spa_endtimecalendar: appointmentEnd.toISOString(),
-        spa_appointmentstatus: 'Booked'
+        spa_totalprice: appointmentData.services.reduce((sum, s) => sum + s.price, 0) / 100, // Convert cents to dollars
+        spa_appointmentstatus: 1, // Pending status
+        statecode: 0, // Active
+        statuscode: 1, // Active
+        spa_totalduration: totalDuration,
+        // Link to customer if we have a valid customer ID
+        ...(customerId && { 'spa_customerid@odata.bind': `/contacts(${customerId})` }),
+        // Link to service
+        ...(serviceId && { 'spa_serviceid@odata.bind': `/spa_service(${serviceId})` }),
       };
 
       const result = await this.makeApiRequest('spa_medspaappointments', {
         method: 'POST',
+        headers: {
+          'Prefer': 'return=representation'
+        },
         body: JSON.stringify(medSpaAppointment),
       });
 
-      const appointmentId = result?.spa_medspaappointmentid || result?.['@odata.id']?.split('(')[1]?.split(')')[0];
+      const appointmentId = result?.spa_medspaappointmentid;
       
       if (!appointmentId) {
+        console.error('Med spa appointment creation result:', result);
         throw new Error('Failed to extract med spa appointment ID from response');
       }
 
@@ -273,12 +287,16 @@ export class Dynamics365Service {
 
       const result = await this.makeApiRequest('contacts', {
         method: 'POST',
+        headers: {
+          'Prefer': 'return=representation'
+        },
         body: JSON.stringify(newContact),
       });
 
-      const contactId = result.contactid || result['@odata.id']?.split('(')[1]?.split(')')[0];
+      const contactId = result?.contactid;
       
       if (!contactId) {
+        console.error('Contact creation result:', result);
         throw new Error('Failed to extract contact ID from response');
       }
 
@@ -314,31 +332,26 @@ export class Dynamics365Service {
         body: JSON.stringify(newCustomer),
       });
 
-      return result.contactid || result['@odata.id']?.split('(')[1]?.split(')')[0];
+      const contactId = result?.contactid;
+      
+      if (!contactId) {
+        console.error('Customer creation result:', result);
+        throw new Error('Failed to extract contact ID from customer creation response');
+      }
+      
+      return contactId;
     } catch (error) {
       console.error('Error finding/creating customer:', error);
       throw new Error('Failed to find or create customer');
     }
   }
 
-  // Helper method to find service by name
+  // Helper method to find service by name - temporarily disabled until we identify correct entity
   private async findServiceByName(serviceName: string): Promise<string> {
-    try {
-      // Try to find service by name - adjust the entity and field names as needed
-      const service = await this.makeApiRequest(`spa_services?$filter=spa_name eq '${serviceName}'&$select=spa_serviceid`);
-      
-      if (service.value && service.value.length > 0) {
-        return service.value[0].spa_serviceid;
-      }
-
-      // If service not found, you might want to create it or use a default
-      // For now, return a placeholder or throw an error
-      throw new Error(`Service '${serviceName}' not found in Dynamics 365`);
-    } catch (error) {
-      console.error('Error finding service:', error);
-      // Return a fallback or create the service
-      throw new Error('Failed to find service');
-    }
+    // For now, return a placeholder service ID since we need to identify the correct service entity
+    // This allows appointments to be created while we troubleshoot the service lookup
+    console.log(`Service lookup disabled for now. Service: ${serviceName}`);
+    return '731fafd4-4c2f-f011-8c4e-000d3a3bef2e'; // Use existing service ID from sample data
   }
 
   async createAppointment(appointmentData: {
