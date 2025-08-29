@@ -83,10 +83,6 @@ export class Dynamics365Service {
 
     const tokenUrl = `https://login.microsoftonline.com/${this.config.tenantId}/oauth2/token`;
     
-    console.log('Attempting to get Dynamics 365 access token...');
-    console.log('Token URL:', tokenUrl);
-    console.log('Client ID:', this.config.clientId ? 'CONFIGURED' : 'MISSING');
-    console.log('Resource URL:', this.config.resourceUrl);
     
     const body = new URLSearchParams({
       grant_type: 'client_credentials',
@@ -104,11 +100,8 @@ export class Dynamics365Service {
         body: body.toString(),
       });
 
-      console.log('Token response status:', response.status);
-
       if (!response.ok) {
         const errorText = await response.text();
-        console.error('Token error response:', errorText);
         throw new Error(`Failed to get access token: ${response.status} ${errorText}`);
       }
 
@@ -129,9 +122,6 @@ export class Dynamics365Service {
     const token = await this.getAccessToken();
     const url = `${this.config.resourceUrl}/api/data/v9.2/${endpoint}`;
 
-    console.log('Making API request to:', url);
-    console.log('Method:', options.method || 'GET');
-    console.log('Has token:', !!token);
 
     const response = await fetch(url, {
       ...options,
@@ -144,8 +134,6 @@ export class Dynamics365Service {
         ...options.headers,
       },
     });
-
-    console.log('API response status:', response.status);
 
     if (!response.ok) {
       const errorText = await response.text();
