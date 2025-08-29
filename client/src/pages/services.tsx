@@ -126,21 +126,38 @@ export default function Services() {
             </div>
           ) : (
             <Tabs value={selectedCategory} onValueChange={handleCategoryChange} className="w-full">
-              <TabsList className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 xl:grid-cols-8 gap-2 h-auto p-2 bg-card/50">
+              <TabsList className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 h-auto p-4 bg-gradient-to-r from-primary/5 to-secondary/5 border border-primary/20 rounded-xl">
                 {categories.map((category) => {
                   const count = getCategoryCount(category);
+                  const isActive = selectedCategory === category;
                   return (
                     <TabsTrigger 
                       key={category} 
                       value={category} 
-                      className="flex flex-col items-center gap-1 p-3 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+                      className={`
+                        flex flex-col items-center gap-2 p-4 rounded-lg transition-all duration-200 
+                        border-2 min-h-[80px] shadow-sm hover:shadow-md transform hover:scale-[1.02]
+                        ${isActive 
+                          ? 'bg-primary text-primary-foreground border-primary shadow-lg scale-[1.02]' 
+                          : 'bg-background/80 hover:bg-card border-border hover:border-primary/30'
+                        }
+                      `}
                       data-testid={`tab-category-${category.toLowerCase().replace(/\s+/g, '-')}`}
                     >
-                      <span className="text-sm font-medium truncate max-w-full">
+                      <span className={`text-sm font-semibold text-center leading-tight ${
+                        isActive ? 'text-primary-foreground' : 'text-foreground'
+                      }`}>
                         {category === "all" ? "All Services" : category.replace(/EVEXIPEL/g, "").trim()}
                       </span>
-                      <Badge variant="secondary" className="text-xs px-2 py-0">
-                        {count}
+                      <Badge 
+                        variant={isActive ? "secondary" : "outline"} 
+                        className={`text-xs px-2 py-1 font-medium ${
+                          isActive 
+                            ? 'bg-primary-foreground/20 text-primary-foreground border-primary-foreground/30' 
+                            : 'bg-primary/10 text-primary border-primary/30'
+                        }`}
+                      >
+                        {count} service{count !== 1 ? 's' : ''}
                       </Badge>
                     </TabsTrigger>
                   );
@@ -152,19 +169,29 @@ export default function Services() {
                   {/* Subcategory Filter */}
                   {category !== "all" && subcategories.length > 1 && (
                     <div className="mb-8">
-                      <h3 className="text-lg font-semibold mb-4">Filter by Subcategory:</h3>
-                      <div className="flex flex-wrap gap-2">
-                        {subcategories.map((subcategory) => (
-                          <Button
-                            key={subcategory}
-                            variant={selectedSubcategory === subcategory ? "default" : "outline"}
-                            size="sm"
-                            onClick={() => setSelectedSubcategory(subcategory)}
-                            data-testid={`button-subcategory-${subcategory.toLowerCase().replace(/\s+/g, '-')}`}
-                          >
-                            {subcategory === "all" ? "All" : subcategory}
-                          </Button>
-                        ))}
+                      <h3 className="text-lg font-semibold mb-4 text-primary">Filter by Subcategory:</h3>
+                      <div className="flex flex-wrap gap-3">
+                        {subcategories.map((subcategory) => {
+                          const isSelected = selectedSubcategory === subcategory;
+                          return (
+                            <Button
+                              key={subcategory}
+                              variant={isSelected ? "default" : "outline"}
+                              size="sm"
+                              onClick={() => setSelectedSubcategory(subcategory)}
+                              className={`
+                                transition-all duration-200 px-4 py-2 font-medium
+                                ${isSelected 
+                                  ? 'bg-primary text-primary-foreground shadow-md transform scale-[1.02]' 
+                                  : 'border-primary/30 text-primary hover:bg-primary/10 hover:border-primary hover:shadow-sm'
+                                }
+                              `}
+                              data-testid={`button-subcategory-${subcategory.toLowerCase().replace(/\s+/g, '-')}`}
+                            >
+                              {subcategory === "all" ? "All" : subcategory}
+                            </Button>
+                          );
+                        })}
                       </div>
                     </div>
                   )}
