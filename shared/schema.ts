@@ -58,3 +58,45 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Booking Cart Schema
+export const cartItems = pgTable("cart_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: text("session_id").notNull(),
+  serviceId: varchar("service_id").notNull(),
+  quantity: integer("quantity").default(1),
+  addedAt: text("added_at").default(sql`NOW()`),
+});
+
+// Appointments Schema for Dynamics 365 sync
+export const appointments = pgTable("appointments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  dynamicsId: text("dynamics_id"), // Dynamics 365 appointment ID
+  customerName: text("customer_name").notNull(),
+  customerEmail: text("customer_email").notNull(),
+  customerPhone: text("customer_phone"),
+  services: json("services").$type<{serviceId: string, title: string, price: number, duration: number}[]>(),
+  appointmentDateTime: text("appointment_date_time").notNull(),
+  totalAmount: integer("total_amount").notNull(),
+  status: text("status").default("pending"), // pending, confirmed, cancelled
+  notes: text("notes"),
+  createdAt: text("created_at").default(sql`NOW()`),
+  syncedToDynamics: text("synced_to_dynamics").default("false"),
+});
+
+export const insertCartItemSchema = createInsertSchema(cartItems).omit({
+  id: true,
+  addedAt: true,
+});
+
+export const insertAppointmentSchema = createInsertSchema(appointments).omit({
+  id: true,
+  createdAt: true,
+  dynamicsId: true,
+  syncedToDynamics: true,
+});
+
+export type InsertCartItem = z.infer<typeof insertCartItemSchema>;
+export type CartItem = typeof cartItems.$inferSelect;
+export type InsertAppointment = z.infer<typeof insertAppointmentSchema>;
+export type Appointment = typeof appointments.$inferSelect;

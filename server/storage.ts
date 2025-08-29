@@ -1,4 +1,4 @@
-import { type User, type InsertUser, type Service, type InsertService, type SpecialOffer, type InsertSpecialOffer } from "@shared/schema";
+import { type User, type InsertUser, type Service, type InsertService, type SpecialOffer, type InsertSpecialOffer, type CartItem, type InsertCartItem, type Appointment, type InsertAppointment } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
@@ -16,17 +16,32 @@ export interface IStorage {
   getAllSpecialOffers(): Promise<SpecialOffer[]>;
   getFeaturedSpecialOffers(): Promise<SpecialOffer[]>;
   createSpecialOffer(offer: InsertSpecialOffer): Promise<SpecialOffer>;
+  
+  // Cart operations
+  getCartItems(sessionId: string): Promise<CartItem[]>;
+  addToCart(cartItem: InsertCartItem): Promise<CartItem>;
+  removeFromCart(sessionId: string, serviceId: string): Promise<void>;
+  clearCart(sessionId: string): Promise<void>;
+  
+  // Appointment operations
+  createAppointment(appointment: InsertAppointment): Promise<Appointment>;
+  getAppointment(id: string): Promise<Appointment | undefined>;
+  updateAppointmentDynamicsId(id: string, dynamicsId: string): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
   private services: Map<string, Service>;
   private specialOffers: Map<string, SpecialOffer>;
+  private cartItems: Map<string, CartItem>;
+  private appointments: Map<string, Appointment>;
 
   constructor() {
     this.users = new Map();
     this.services = new Map();
     this.specialOffers = new Map();
+    this.cartItems = new Map();
+    this.appointments = new Map();
     this.initializeData();
   }
 
@@ -769,6 +784,70 @@ export class MemStorage implements IStorage {
     };
     this.specialOffers.set(id, offer);
     return offer;
+  }
+
+  // Cart operations
+  async getCartItems(sessionId: string): Promise<CartItem[]> {
+    return Array.from(this.cartItems.values()).filter(
+      item => item.sessionId === sessionId
+    );
+  }
+
+  async addToCart(insertCartItem: InsertCartItem): Promise<CartItem> {
+    const id = randomUUID();
+    const cartItem: CartItem = { 
+      ...insertCartItem, 
+      id,
+      addedAt: new Date().toISOString(),
+      quantity: insertCartItem.quantity || 1
+    };
+    this.cartItems.set(id, cartItem);
+    return cartItem;
+  }
+
+  async removeFromCart(sessionId: string, serviceId: string): Promise<void> {
+    for (const [key, item] of this.cartItems.entries()) {
+      if (item.sessionId === sessionId && item.serviceId === serviceId) {
+        this.cartItems.delete(key);
+        break;
+      }
+    }
+  }
+
+  async clearCart(sessionId: string): Promise<void> {
+    for (const [key, item] of this.cartItems.entries()) {
+      if (item.sessionId === sessionId) {
+        this.cartItems.delete(key);
+      }
+    }
+  }
+
+  // Appointment operations
+  async createAppointment(insertAppointment: InsertAppointment): Promise<Appointment> {
+    const id = randomUUID();
+    const appointment: Appointment = { 
+      ...insertAppointment, 
+      id,
+      createdAt: new Date().toISOString(),
+      dynamicsId: null,
+      syncedToDynamics: "false",
+      status: insertAppointment.status || "pending"
+    };
+    this.appointments.set(id, appointment);
+    return appointment;
+  }
+
+  async getAppointment(id: string): Promise<Appointment | undefined> {
+    return this.appointments.get(id);
+  }
+
+  async updateAppointmentDynamicsId(id: string, dynamicsId: string): Promise<void> {
+    const appointment = this.appointments.get(id);
+    if (appointment) {
+      appointment.dynamicsId = dynamicsId;
+      appointment.syncedToDynamics = "true";
+      this.appointments.set(id, appointment);
+    }
   }
 }
 

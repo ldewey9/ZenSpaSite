@@ -9,8 +9,11 @@ import Services from "./pages/services";
 import ServiceDetail from "./pages/service-detail";
 import About from "./pages/about";
 import Contact from "./pages/contact";
+import Checkout from "./pages/checkout";
 import Header from "./components/header";
 import Footer from "./components/footer";
+import { CartProvider } from "./contexts/CartContext";
+import { Cart } from "./components/Cart";
 import { useEffect } from "react";
 
 function Router() {
@@ -28,6 +31,7 @@ function Router() {
       <Route path="/services/:id" component={ServiceDetail} />
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
+      <Route path="/checkout" component={Checkout} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -37,14 +41,17 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="min-h-screen flex flex-col">
-          <Header />
-          <main className="flex-1">
-            <Router />
-          </main>
-          <Footer />
-        </div>
-        <Toaster />
+        <CartProvider>
+          <div className="min-h-screen flex flex-col">
+            <Header />
+            <main className="flex-1">
+              <Router />
+            </main>
+            <Footer />
+            <Cart />
+          </div>
+          <Toaster />
+        </CartProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

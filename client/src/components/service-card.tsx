@@ -2,8 +2,9 @@ import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Clock, DollarSign } from "lucide-react";
+import { ArrowRight, Clock, DollarSign, ShoppingCart } from "lucide-react";
 import type { Service } from "@shared/schema";
+import { useCart } from "@/contexts/CartContext";
 
 interface ServiceCardProps {
   service: Service;
@@ -11,6 +12,7 @@ interface ServiceCardProps {
 }
 
 export default function ServiceCard({ service, featured = false }: ServiceCardProps) {
+  const { addToCart } = useCart();
   return (
     <Card className={`service-card bg-background border-border ${featured ? 'border-primary/20' : ''}`}>
       <CardContent className="p-0">
@@ -83,21 +85,34 @@ export default function ServiceCard({ service, featured = false }: ServiceCardPr
             </div>
           )}
           
-          <div className="flex justify-between items-center">
+          <div className="space-y-3">
             <Link href={`/services/${service.id}`} data-testid={`link-service-detail-${service.id}`}>
-              <Button variant="ghost" className="text-primary hover:text-accent p-0">
+              <Button variant="ghost" className="text-primary hover:text-accent p-0 w-full justify-center">
                 Learn More <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </Link>
             
-            <Button 
-              onClick={() => window.open(service.bookingUrl || "https://infusezen.zenoti.com/webstorenew/services", "_blank")}
-              size="sm"
-              className="cta-button text-primary-foreground"
-              data-testid={`button-book-service-${service.id}`}
-            >
-              Book Now
-            </Button>
+            <div className="flex gap-2">
+              <Button 
+                onClick={() => addToCart(service.id)}
+                variant="outline"
+                size="sm"
+                className="flex-1 border-teal-600 text-teal-600 hover:bg-teal-50"
+                data-testid={`button-add-to-cart-${service.id}`}
+              >
+                <ShoppingCart className="w-4 h-4 mr-1" />
+                Add to Cart
+              </Button>
+              
+              <Button 
+                onClick={() => window.open(service.bookingUrl || "https://infusezen.zenoti.com/webstorenew/services", "_blank")}
+                size="sm"
+                className="flex-1 cta-button text-primary-foreground"
+                data-testid={`button-book-service-${service.id}`}
+              >
+                Book Now
+              </Button>
+            </div>
           </div>
         </div>
       </CardContent>

@@ -12,6 +12,7 @@ import {
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 import logoUrl from "@assets/infusemedspalogo_1756477455375.webp";
+import { CartToggle } from "@/components/Cart";
 
 export default function Header() {
   const [location] = useLocation();
@@ -125,6 +126,7 @@ export default function Header() {
         </div>
 
         <div className="flex items-center space-x-4">
+          <CartToggle />
           <Button 
             onClick={handleBookNow}
             className="cta-button text-primary-foreground"

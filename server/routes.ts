@@ -1,6 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { insertCartItemSchema, insertAppointmentSchema } from "@shared/schema";
+import { dynamics365Service } from "./dynamics365Service";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Services routes
@@ -68,6 +70,140 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(offers);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch featured special offers" });
+    }
+  });
+
+  // Cart routes
+  app.get("/api/cart/:sessionId", async (req, res) => {
+    try {
+      const cartItems = await storage.getCartItems(req.params.sessionId);
+      const cartWithServices = [];
+      
+      for (const item of cartItems) {
+        const service = await storage.getServiceById(item.serviceId);
+        if (service) {
+          cartWithServices.push({
+            ...item,
+            service
+          });
+        }
+      }
+      
+      res.json(cartWithServices);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch cart items" });
+    }
+  });
+
+  app.post("/api/cart", async (req, res) => {
+    try {
+      const validatedData = insertCartItemSchema.parse(req.body);
+      const cartItem = await storage.addToCart(validatedData);
+      res.json(cartItem);
+    } catch (error) {
+      res.status(400).json({ message: "Failed to add item to cart" });
+    }
+  });
+
+  app.delete("/api/cart/:sessionId/:serviceId", async (req, res) => {
+    try {
+      await storage.removeFromCart(req.params.sessionId, req.params.serviceId);
+      res.json({ message: "Item removed from cart" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to remove item from cart" });
+    }
+  });
+
+  app.delete("/api/cart/:sessionId", async (req, res) => {
+    try {
+      await storage.clearCart(req.params.sessionId);
+      res.json({ message: "Cart cleared" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to clear cart" });
+    }
+  });
+
+  // Appointment routes (for Dynamics 365 integration)
+  app.post("/api/appointments", async (req, res) => {
+    try {
+      const validatedData = insertAppointmentSchema.parse(req.body);
+      
+      // Create appointment in local storage first
+      const appointment = await storage.createAppointment(validatedData);
+      
+      try {
+        // Sync with Dynamics 365
+        const dynamicsId = await dynamics365Service.createAppointment({
+          customerName: validatedData.customerName,
+          customerEmail: validatedData.customerEmail,
+          customerPhone: validatedData.customerPhone || undefined,
+          services: validatedData.services || [],
+          appointmentDateTime: validatedData.appointmentDateTime,
+          totalAmount: validatedData.totalAmount,
+          notes: validatedData.notes || undefined,
+        });
+        
+        // Update local appointment with Dynamics ID
+        await storage.updateAppointmentDynamicsId(appointment.id, dynamicsId);
+        
+        res.json({ ...appointment, dynamicsId, syncedToDynamics: "true" });
+      } catch (dynamicsError) {
+        console.error("Failed to sync with Dynamics 365:", dynamicsError);
+        // Return appointment even if Dynamics sync fails
+        res.json({ 
+          ...appointment, 
+          syncedToDynamics: "false",
+          message: "Appointment created locally but failed to sync with Dynamics 365"
+        });
+      }
+    } catch (error) {
+      console.error("Error creating appointment:", error);
+      res.status(400).json({ message: "Failed to create appointment" });
+    }
+  });
+
+  app.get("/api/appointments/:id", async (req, res) => {
+    try {
+      const appointment = await storage.getAppointment(req.params.id);
+      if (!appointment) {
+        return res.status(404).json({ message: "Appointment not found" });
+      }
+      res.json(appointment);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch appointment" });
+    }
+  });
+
+  // Dynamics 365 availability endpoint
+  app.get("/api/availability/:serviceId", async (req, res) => {
+    try {
+      const { serviceId } = req.params;
+      const { startDate, endDate } = req.query;
+      
+      // Default to next 7 days if no dates provided
+      const start = startDate ? new Date(startDate as string) : new Date();
+      const end = endDate ? new Date(endDate as string) : new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+      
+      const availability = await dynamics365Service.getAvailableTimeSlots(serviceId, start, end);
+      
+      // Group slots by date for easier frontend consumption
+      const groupedAvailability: { [date: string]: string[] } = {};
+      availability.forEach(slot => {
+        if (!groupedAvailability[slot.date]) {
+          groupedAvailability[slot.date] = [];
+        }
+        groupedAvailability[slot.date].push(slot.time);
+      });
+      
+      const formattedAvailability = Object.entries(groupedAvailability).map(([date, times]) => ({
+        date,
+        times
+      }));
+      
+      res.json(formattedAvailability);
+    } catch (error) {
+      console.error("Error fetching availability:", error);
+      res.status(500).json({ message: "Failed to fetch availability" });
     }
   });
 
