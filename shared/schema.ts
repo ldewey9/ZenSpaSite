@@ -83,10 +83,11 @@ export const cartItems = pgTable("cart_items", {
 export const appointments = pgTable("appointments", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   dynamicsId: text("dynamics_id"), // Dynamics 365 appointment ID
+  sessionId: text("session_id"), // Cart session ID for clearing cart
   customerName: text("customer_name").notNull(),
   customerEmail: text("customer_email").notNull(),
   customerPhone: text("customer_phone"),
-  services: json("services").$type<{serviceId: string, title: string, price: number, duration: number}[]>(),
+  services: json("services").$type<Array<{serviceId: string, title: string, price: number, duration: number}>>(),
   appointmentDateTime: text("appointment_date_time").notNull(),
   totalAmount: integer("total_amount").notNull(),
   status: text("status").default("pending"), // pending, confirmed, cancelled

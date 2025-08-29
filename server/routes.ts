@@ -136,27 +136,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const appointment = await storage.createAppointment(validatedData);
       
       try {
-        // Sync with Dynamics 365
-        const dynamicsId = await dynamics365Service.createAppointment({
-          customerName: validatedData.customerName,
+        // Sync with Dynamics 365 using correct table and fields
+        const services: Array<{serviceId: string, title: string, duration: number, price: number}> = 
+          Array.isArray(validatedData.services) ? validatedData.services : [];
+        const dynamicsId = await dynamics365Service.createMedSpaAppointment({
           customerEmail: validatedData.customerEmail,
-          customerPhone: validatedData.customerPhone || undefined,
-          services: validatedData.services || [],
+          customerName: validatedData.customerName,
+          services: services,
           appointmentDateTime: validatedData.appointmentDateTime,
-          totalAmount: validatedData.totalAmount,
-          notes: validatedData.notes || undefined,
         });
         
         // Update local appointment with Dynamics ID
         await storage.updateAppointmentDynamicsId(appointment.id, dynamicsId);
         
-        res.json({ ...appointment, dynamicsId, syncedToDynamics: "true" });
+        // Clear the cart after successful booking
+        if (validatedData.sessionId) {
+          await storage.clearCart(validatedData.sessionId);
+        }
+        
+        res.json({ 
+          ...appointment, 
+          dynamicsId, 
+          syncedToDynamics: "true",
+          cartCleared: true
+        });
       } catch (dynamicsError) {
         console.error("Failed to sync with Dynamics 365:", dynamicsError);
+        
+        // Still clear the cart even if Dynamics sync fails
+        if (validatedData.sessionId) {
+          await storage.clearCart(validatedData.sessionId);
+        }
+        
         // Return appointment even if Dynamics sync fails
         res.json({ 
           ...appointment, 
           syncedToDynamics: "false",
+          cartCleared: true,
           message: "Appointment created locally but failed to sync with Dynamics 365"
         });
       }

@@ -195,6 +195,102 @@ export class Dynamics365Service {
     return slots;
   }
 
+  // New method for creating Med Spa appointments in the correct table
+  async createMedSpaAppointment(appointmentData: {
+    customerEmail: string;
+    customerName: string;
+    services: Array<{ serviceId: string; title: string; duration: number; price: number }>;
+    appointmentDateTime: string;
+  }): Promise<string> {
+    try {
+      const appointmentStart = new Date(appointmentData.appointmentDateTime);
+      const totalDuration = appointmentData.services.reduce((sum, service) => sum + service.duration, 0);
+      const appointmentEnd = new Date(appointmentStart.getTime() + totalDuration * 60000);
+
+      // First, find or create customer by email
+      const customerId = await this.findOrCreateCustomer(appointmentData.customerEmail, appointmentData.customerName);
+      
+      // Find service by name
+      const serviceId = await this.findServiceByName(appointmentData.services[0]?.title || '');
+
+      const medSpaAppointment = {
+        spa_customerid: customerId, // Lookup to customer
+        spa_serviceid: serviceId, // Lookup to service
+        spa_starttimecalendar: appointmentStart.toISOString(),
+        spa_endtimecalendar: appointmentEnd.toISOString(),
+        spa_appointmentstatus: 'Booked'
+      };
+
+      const result = await this.makeApiRequest('spa_medspaappointments', {
+        method: 'POST',
+        body: JSON.stringify(medSpaAppointment),
+      });
+
+      const appointmentId = result?.spa_medspaappointmentid || result?.['@odata.id']?.split('(')[1]?.split(')')[0];
+      
+      if (!appointmentId) {
+        throw new Error('Failed to extract med spa appointment ID from response');
+      }
+
+      return appointmentId;
+    } catch (error) {
+      console.error('Error creating med spa appointment in Dynamics 365:', error);
+      throw new Error('Failed to create med spa appointment in Dynamics 365');
+    }
+  }
+
+  // Helper method to find or create customer by email
+  private async findOrCreateCustomer(email: string, name: string): Promise<string> {
+    try {
+      // Try to find existing customer by email
+      const existingCustomer = await this.makeApiRequest(`contacts?$filter=emailaddress1 eq '${email}'&$select=contactid`);
+      
+      if (existingCustomer.value && existingCustomer.value.length > 0) {
+        return existingCustomer.value[0].contactid;
+      }
+
+      // Create new customer if not found
+      const [firstName, ...lastNameParts] = name.split(' ');
+      const lastName = lastNameParts.join(' ') || firstName;
+
+      const newCustomer = {
+        firstname: firstName,
+        lastname: lastName,
+        emailaddress1: email
+      };
+
+      const result = await this.makeApiRequest('contacts', {
+        method: 'POST',
+        body: JSON.stringify(newCustomer),
+      });
+
+      return result.contactid || result['@odata.id']?.split('(')[1]?.split(')')[0];
+    } catch (error) {
+      console.error('Error finding/creating customer:', error);
+      throw new Error('Failed to find or create customer');
+    }
+  }
+
+  // Helper method to find service by name
+  private async findServiceByName(serviceName: string): Promise<string> {
+    try {
+      // Try to find service by name - adjust the entity and field names as needed
+      const service = await this.makeApiRequest(`spa_services?$filter=spa_name eq '${serviceName}'&$select=spa_serviceid`);
+      
+      if (service.value && service.value.length > 0) {
+        return service.value[0].spa_serviceid;
+      }
+
+      // If service not found, you might want to create it or use a default
+      // For now, return a placeholder or throw an error
+      throw new Error(`Service '${serviceName}' not found in Dynamics 365`);
+    } catch (error) {
+      console.error('Error finding service:', error);
+      // Return a fallback or create the service
+      throw new Error('Failed to find service');
+    }
+  }
+
   async createAppointment(appointmentData: {
     customerName: string;
     customerEmail: string;

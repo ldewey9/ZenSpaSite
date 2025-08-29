@@ -30,6 +30,7 @@ export interface IStorage {
   createAppointment(appointment: InsertAppointment): Promise<Appointment>;
   getAppointment(id: string): Promise<Appointment | undefined>;
   updateAppointmentDynamicsId(id: string, dynamicsId: string): Promise<void>;
+  updateAppointment(id: string, updates: Partial<InsertAppointment>): Promise<Appointment | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -851,6 +852,16 @@ export class MemStorage implements IStorage {
       appointment.syncedToDynamics = "true";
       this.appointments.set(id, appointment);
     }
+  }
+
+  async updateAppointment(id: string, updates: Partial<InsertAppointment>): Promise<Appointment | undefined> {
+    const appointment = this.appointments.get(id);
+    if (appointment) {
+      const updatedAppointment = { ...appointment, ...updates };
+      this.appointments.set(id, updatedAppointment);
+      return updatedAppointment;
+    }
+    return undefined;
   }
 
 }
