@@ -52,9 +52,26 @@ export class Dynamics365Service {
       resourceUrl: process.env.DYNAMICS_365_RESOURCE_URL!,
     };
 
-    // Validate required environment variables
+    // Validate and fix configuration
     if (!this.config.clientId || !this.config.clientSecret || !this.config.tenantId || !this.config.resourceUrl) {
       throw new Error("Missing required Dynamics 365 environment variables");
+    }
+
+    // Debug current configuration
+    console.log('Dynamics 365 Configuration:');
+    console.log('Client ID:', this.config.clientId ? 'CONFIGURED' : 'MISSING');
+    console.log('Tenant ID:', this.config.tenantId);
+    console.log('Resource URL:', this.config.resourceUrl);
+
+    // Fix common configuration issues
+    // If tenantId looks like a URL, extract the tenant ID
+    if (this.config.tenantId.includes('.')) {
+      console.log('WARNING: Tenant ID appears to be a URL, this should be just the tenant GUID');
+    }
+
+    // If resourceUrl is just a GUID, it should be the full CRM URL
+    if (!this.config.resourceUrl.startsWith('https://')) {
+      console.log('WARNING: Resource URL should be the full Dynamics 365 URL (e.g., https://yourorg.crm.dynamics.com)');
     }
   }
 
@@ -65,6 +82,11 @@ export class Dynamics365Service {
     }
 
     const tokenUrl = `https://login.microsoftonline.com/${this.config.tenantId}/oauth2/token`;
+    
+    console.log('Attempting to get Dynamics 365 access token...');
+    console.log('Token URL:', tokenUrl);
+    console.log('Client ID:', this.config.clientId ? 'CONFIGURED' : 'MISSING');
+    console.log('Resource URL:', this.config.resourceUrl);
     
     const body = new URLSearchParams({
       grant_type: 'client_credentials',
@@ -82,8 +104,11 @@ export class Dynamics365Service {
         body: body.toString(),
       });
 
+      console.log('Token response status:', response.status);
+
       if (!response.ok) {
         const errorText = await response.text();
+        console.error('Token error response:', errorText);
         throw new Error(`Failed to get access token: ${response.status} ${errorText}`);
       }
 
@@ -104,6 +129,10 @@ export class Dynamics365Service {
     const token = await this.getAccessToken();
     const url = `${this.config.resourceUrl}/api/data/v9.2/${endpoint}`;
 
+    console.log('Making API request to:', url);
+    console.log('Method:', options.method || 'GET');
+    console.log('Has token:', !!token);
+
     const response = await fetch(url, {
       ...options,
       headers: {
@@ -115,6 +144,8 @@ export class Dynamics365Service {
         ...options.headers,
       },
     });
+
+    console.log('API response status:', response.status);
 
     if (!response.ok) {
       const errorText = await response.text();

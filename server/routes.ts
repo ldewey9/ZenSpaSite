@@ -194,6 +194,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test Dynamics 365 connection endpoint
+  app.get("/api/test-dynamics", async (req, res) => {
+    try {
+      console.log('Testing Dynamics 365 connection...');
+      
+      // Try to make a simple API call to test the connection
+      const testResult = await dynamics365Service.getAvailableTimeSlots('test-service', new Date(), new Date());
+      
+      res.json({ 
+        status: 'success', 
+        message: 'Dynamics 365 connection successful',
+        result: testResult 
+      });
+    } catch (error) {
+      console.error('Dynamics 365 connection test failed:', error);
+      res.status(500).json({ 
+        status: 'error', 
+        message: 'Dynamics 365 connection failed',
+        error: error instanceof Error ? error.message : 'Unknown error'
+      });
+    }
+  });
+
   // Dynamics 365 availability endpoint
   app.get("/api/availability/:serviceId", async (req, res) => {
     try {
