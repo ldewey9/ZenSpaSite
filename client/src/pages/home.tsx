@@ -54,12 +54,96 @@ export default function Home() {
   return (
     <div>
       <HeroSection />
+      {/* Special Offers */}
+      <section className="py-20 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-specials-title">
+              Current Specials
+            </h2>
+            <p className="text-xl text-muted-foreground">
+              Limited time offers to help you begin your wellness journey
+            </p>
+          </div>
+
+          {offersLoading ? (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {[...Array(3)].map((_, i) => (
+                <div key={i} className="bg-card rounded-xl border border-border p-8 animate-pulse">
+                  <div className="h-6 bg-muted rounded mb-4"></div>
+                  <div className="h-4 bg-muted rounded mb-6"></div>
+                  <div className="h-8 bg-muted rounded mb-4"></div>
+                  <div className="h-10 bg-muted rounded"></div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {specialOffers?.map((offer) => (
+                <Card key={offer.id} className={`border-border relative overflow-hidden ${offer.id === 'stem-cell-treatment' ? 'bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20' : 'bg-card'}`}>
+                  <CardContent className="p-8">
+                    {offer.conditions && (
+                      <Badge className="absolute top-4 right-4 bg-accent text-accent-foreground text-xs">
+                        {offer.conditions}
+                      </Badge>
+                    )}
+
+                    {offer.id === 'stem-cell-treatment' && (
+                      <div className="text-center mb-4">
+                        <Star className="w-8 h-8 text-primary mx-auto" />
+                      </div>
+                    )}
+
+                    <h3 className="text-2xl font-bold mb-4" data-testid={`text-offer-title-${offer.id}`}>
+                      {offer.title}
+                    </h3>
+
+                    <p className="text-muted-foreground mb-6" data-testid={`text-offer-description-${offer.id}`}>
+                      {offer.description}
+                    </p>
+
+                    <div className="mb-4">
+                      {offer.discountPrice && (
+                        <div className="text-3xl font-bold text-primary" data-testid={`text-offer-price-${offer.id}`}>
+                          ${offer.discountPrice}
+                          {offer.originalPrice && (
+                            <span className="text-lg text-muted-foreground line-through ml-2">
+                              ${offer.originalPrice}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                      {offer.discountPercentage && !offer.discountPrice && (
+                        <div className="text-4xl font-bold text-primary" data-testid={`text-offer-percentage-${offer.id}`}>
+                          {offer.discountPercentage}% OFF
+                        </div>
+                      )}
+                      {offer.conditions && (
+                        <p className="text-sm text-muted-foreground mt-2">*{offer.conditions}</p>
+                      )}
+                    </div>
+
+                    <Button 
+                      onClick={() => window.open("https://infusezen.zenoti.com/webstorenew/services", "_blank")}
+                      className="w-full cta-button text-primary-foreground"
+                      data-testid={`button-offer-book-${offer.id}`}
+                    >
+                      {offer.id === 'ketamine-package' ? 'Learn More' : 
+                       offer.id === 'stem-cell-treatment' ? 'Schedule Consultation' : 'Book Now'}
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
       {/* Featured Services Section */}
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-services-title">
-              Featured Services with Special Offers
+              Featured Services
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
               Discover our current promotions and special deals on wellness services
@@ -179,90 +263,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      {/* Special Offers */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-specials-title">
-              Current Specials
-            </h2>
-            <p className="text-xl text-muted-foreground">
-              Limited time offers to help you begin your wellness journey
-            </p>
-          </div>
 
-          {offersLoading ? (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className="bg-card rounded-xl border border-border p-8 animate-pulse">
-                  <div className="h-6 bg-muted rounded mb-4"></div>
-                  <div className="h-4 bg-muted rounded mb-6"></div>
-                  <div className="h-8 bg-muted rounded mb-4"></div>
-                  <div className="h-10 bg-muted rounded"></div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {specialOffers?.map((offer) => (
-                <Card key={offer.id} className={`border-border relative overflow-hidden ${offer.id === 'stem-cell-treatment' ? 'bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20' : 'bg-card'}`}>
-                  <CardContent className="p-8">
-                    {offer.conditions && (
-                      <Badge className="absolute top-4 right-4 bg-accent text-accent-foreground text-xs">
-                        {offer.conditions}
-                      </Badge>
-                    )}
-                    
-                    {offer.id === 'stem-cell-treatment' && (
-                      <div className="text-center mb-4">
-                        <Star className="w-8 h-8 text-primary mx-auto" />
-                      </div>
-                    )}
-                    
-                    <h3 className="text-2xl font-bold mb-4" data-testid={`text-offer-title-${offer.id}`}>
-                      {offer.title}
-                    </h3>
-                    
-                    <p className="text-muted-foreground mb-6" data-testid={`text-offer-description-${offer.id}`}>
-                      {offer.description}
-                    </p>
-                    
-                    <div className="mb-4">
-                      {offer.discountPrice && (
-                        <div className="text-3xl font-bold text-primary" data-testid={`text-offer-price-${offer.id}`}>
-                          ${offer.discountPrice}
-                          {offer.originalPrice && (
-                            <span className="text-lg text-muted-foreground line-through ml-2">
-                              ${offer.originalPrice}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                      {offer.discountPercentage && !offer.discountPrice && (
-                        <div className="text-4xl font-bold text-primary" data-testid={`text-offer-percentage-${offer.id}`}>
-                          {offer.discountPercentage}% OFF
-                        </div>
-                      )}
-                      {offer.conditions && (
-                        <p className="text-sm text-muted-foreground mt-2">*{offer.conditions}</p>
-                      )}
-                    </div>
-                    
-                    <Button 
-                      onClick={() => window.open("https://infusezen.zenoti.com/webstorenew/services", "_blank")}
-                      className="w-full cta-button text-primary-foreground"
-                      data-testid={`button-offer-book-${offer.id}`}
-                    >
-                      {offer.id === 'ketamine-package' ? 'Learn More' : 
-                       offer.id === 'stem-cell-treatment' ? 'Schedule Consultation' : 'Book Now'}
-                    </Button>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
     </div>
   );
 }
