@@ -31,6 +31,9 @@ export interface IStorage {
   getAppointment(id: string): Promise<Appointment | undefined>;
   updateAppointmentDynamicsId(id: string, dynamicsId: string): Promise<void>;
   updateAppointment(id: string, updates: Partial<InsertAppointment>): Promise<Appointment | undefined>;
+  
+  // User contact operations
+  updateUserContactId(userId: string, contactId: string): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
@@ -862,6 +865,14 @@ export class MemStorage implements IStorage {
       return updatedAppointment;
     }
     return undefined;
+  }
+
+  async updateUserContactId(userId: string, contactId: string): Promise<void> {
+    const user = this.users.get(userId);
+    if (user) {
+      user.contactId = contactId;
+      this.users.set(userId, user);
+    }
   }
 
 }

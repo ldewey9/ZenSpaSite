@@ -239,6 +239,37 @@ export class Dynamics365Service {
     }
   }
 
+  // Public method to create a contact in Dynamics 365
+  async createContact(contactData: {
+    firstName: string;
+    lastName: string;
+    email: string;
+  }): Promise<string> {
+    try {
+      const newContact = {
+        firstname: contactData.firstName,
+        lastname: contactData.lastName,
+        emailaddress1: contactData.email
+      };
+
+      const result = await this.makeApiRequest('contacts', {
+        method: 'POST',
+        body: JSON.stringify(newContact),
+      });
+
+      const contactId = result.contactid || result['@odata.id']?.split('(')[1]?.split(')')[0];
+      
+      if (!contactId) {
+        throw new Error('Failed to extract contact ID from response');
+      }
+
+      return contactId;
+    } catch (error) {
+      console.error('Error creating contact in Dynamics 365:', error);
+      throw new Error('Failed to create contact in Dynamics 365');
+    }
+  }
+
   // Helper method to find or create customer by email
   private async findOrCreateCustomer(email: string, name: string): Promise<string> {
     try {

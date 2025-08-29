@@ -7,6 +7,7 @@ import { scrypt, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 import { storage } from "./storage";
 import { User } from "@shared/schema";
+import { dynamics365Service } from "./dynamics365Service";
 
 declare global {
   namespace Express {
@@ -83,8 +84,8 @@ export function setupAuth(app: Express) {
     try {
       const { username, email, firstName, lastName, password } = req.body;
       
-      if (!username || !email || !password) {
-        return res.status(400).json({ message: "Username, email, and password are required" });
+      if (!username || !email || !password || !firstName || !lastName) {
+        return res.status(400).json({ message: "Username, email, first name, last name, and password are required" });
       }
 
       // Check if user already exists
@@ -98,10 +99,27 @@ export function setupAuth(app: Express) {
       const user = await storage.createUser({
         username,
         email,
-        firstName: firstName || "",
-        lastName: lastName || "",
+        firstName,
+        lastName,
         password: hashedPassword,
       });
+
+      // Try to create contact in Dynamics 365
+      try {
+        const contactId = await dynamics365Service.createContact({
+          firstName,
+          lastName,
+          email,
+        });
+        
+        // Update user with contactId
+        await storage.updateUserContactId(user.id, contactId);
+        
+        console.log(`Created Dynamics 365 contact ${contactId} for user ${user.id}`);
+      } catch (dynamicsError) {
+        console.error("Failed to create contact in Dynamics 365:", dynamicsError);
+        // Continue with registration even if Dynamics contact creation fails
+      }
 
       // Log in the new user
       req.login(user, (err) => {
