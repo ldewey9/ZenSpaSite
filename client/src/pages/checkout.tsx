@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useCart } from "@/contexts/CartContext";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -9,12 +9,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Clock, DollarSign, User, Mail, Phone, MessageSquare } from "lucide-react";
+import { Calendar, Clock, DollarSign, User, Mail, Phone, MessageSquare, Shield } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
+import { isUnauthorizedError } from "@/lib/authUtils";
 
 const bookingFormSchema = z.object({
   customerName: z.string().min(2, "Name must be at least 2 characters"),
@@ -32,6 +34,7 @@ export default function Checkout() {
   const [selectedDate, setSelectedDate] = useState<string>("");
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { isAuthenticated, isLoading: authLoading, user } = useAuth();
 
   const form = useForm<BookingFormData>({
     resolver: zodResolver(bookingFormSchema),
@@ -45,9 +48,20 @@ export default function Checkout() {
     },
   });
 
+  // Pre-fill form with user data when authenticated
+  useEffect(() => {
+    if (user) {
+      const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || '';
+      form.setValue("customerName", fullName);
+      if (user.email) {
+        form.setValue("customerEmail", user.email);
+      }
+    }
+  }, [user, form]);
+
   // Fetch availability for the first service (simplified)
   const firstServiceId = items.length > 0 ? items[0].serviceId : "";
-  const { data: availability = [] } = useQuery({
+  const { data: availability = [] } = useQuery<Array<{date: string, times: string[]}>>({
     queryKey: ["/api/availability", firstServiceId],
     enabled: !!firstServiceId,
   });
@@ -93,6 +107,17 @@ export default function Checkout() {
       window.location.href = "/";
     },
     onError: (error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Authentication Required",
+          description: "Please log in to book appointments. Redirecting...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 1500);
+        return;
+      }
       toast({
         title: "Booking Failed",
         description: error.message,
@@ -104,6 +129,47 @@ export default function Checkout() {
   const onSubmit = (data: BookingFormData) => {
     createAppointmentMutation.mutate(data);
   };
+
+  // Show loading while checking authentication
+  if (authLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="max-w-md mx-auto text-center">
+          <h1 className="text-2xl font-bold mb-4">Loading...</h1>
+          <p className="text-gray-600">Checking authentication status...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Show login prompt if not authenticated
+  if (!isAuthenticated) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="max-w-md mx-auto text-center">
+          <Shield className="h-16 w-16 mx-auto text-teal-600 mb-4" />
+          <h1 className="text-2xl font-bold mb-4">Authentication Required</h1>
+          <p className="text-gray-600 mb-6">
+            Please log in or create an account to book appointments and access your booking history.
+          </p>
+          <div className="space-y-3">
+            <Button 
+              asChild 
+              className="w-full bg-teal-600 hover:bg-teal-700 text-white"
+              data-testid="button-login"
+            >
+              <a href="/api/login">Log In / Create Account</a>
+            </Button>
+            <Link href="/services">
+              <Button variant="outline" className="w-full" data-testid="button-continue-browsing">
+                Continue Browsing Services
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (items.length === 0) {
     return (

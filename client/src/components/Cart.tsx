@@ -74,6 +74,7 @@ export function Cart() {
               <Button 
                 className="w-full bg-teal-600 hover:bg-teal-700 text-white"
                 data-testid="button-checkout"
+                onClick={() => setIsOpen(false)}
               >
                 <Calendar className="h-4 w-4 mr-2" />
                 Book Appointment
@@ -114,9 +115,9 @@ function CartItem({ item, onRemove }: CartItemProps) {
       />
       <div className="flex-1 min-w-0">
         <h3 className="font-medium text-sm leading-tight mb-1">{service.title}</h3>
-        <p className="text-xs text-gray-500 mb-2">{service.duration} minutes</p>
+        <p className="text-xs text-gray-500 mb-2">{service.duration || 0} minutes</p>
         <div className="flex items-center justify-between">
-          <span className="font-semibold text-teal-600">${service.price}</span>
+          <span className="font-semibold text-teal-600">${service.price || 0}</span>
           <Button
             variant="ghost"
             size="sm"

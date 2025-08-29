@@ -1,10 +1,14 @@
-import { type User, type InsertUser, type Service, type InsertService, type SpecialOffer, type InsertSpecialOffer, type CartItem, type InsertCartItem, type Appointment, type InsertAppointment } from "@shared/schema";
+import { type User, type InsertUser, type Service, type InsertService, type SpecialOffer, type InsertSpecialOffer, type CartItem, type InsertCartItem, type Appointment, type InsertAppointment, type AuthUser, type UpsertUser } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  // Auth user operations for Replit Auth
+  getAuthUser(id: string): Promise<AuthUser | undefined>;
+  upsertUser(user: UpsertUser): Promise<AuthUser>;
   
   getAllServices(): Promise<Service[]>;
   getServiceById(id: string): Promise<Service | undefined>;
@@ -35,6 +39,7 @@ export class MemStorage implements IStorage {
   private specialOffers: Map<string, SpecialOffer>;
   private cartItems: Map<string, CartItem>;
   private appointments: Map<string, Appointment>;
+  private authUsers: Map<string, AuthUser>;
 
   constructor() {
     this.users = new Map();
@@ -42,6 +47,7 @@ export class MemStorage implements IStorage {
     this.specialOffers = new Map();
     this.cartItems = new Map();
     this.appointments = new Map();
+    this.authUsers = new Map();
     this.initializeData();
   }
 
@@ -848,6 +854,28 @@ export class MemStorage implements IStorage {
       appointment.syncedToDynamics = "true";
       this.appointments.set(id, appointment);
     }
+  }
+
+  // Auth user operations for Replit Auth
+  async getAuthUser(id: string): Promise<AuthUser | undefined> {
+    return this.authUsers.get(id);
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<AuthUser> {
+    const existingUser = this.authUsers.get(userData.id!);
+    
+    const user: AuthUser = {
+      id: userData.id!,
+      email: userData.email || null,
+      firstName: userData.firstName || null,
+      lastName: userData.lastName || null,
+      profileImageUrl: userData.profileImageUrl || null,
+      createdAt: existingUser?.createdAt || new Date(),
+      updatedAt: new Date(),
+    };
+    
+    this.authUsers.set(user.id, user);
+    return user;
   }
 }
 

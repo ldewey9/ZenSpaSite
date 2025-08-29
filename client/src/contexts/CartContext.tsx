@@ -53,7 +53,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   // Fetch cart items
-  const { data: items = [], isLoading } = useQuery({
+  const { data: items = [], isLoading } = useQuery<CartItem[]>({
     queryKey: ["/api/cart", sessionId],
     enabled: !!sessionId,
   });

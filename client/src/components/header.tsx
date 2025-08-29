@@ -9,14 +9,24 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu } from "lucide-react";
+import { Menu, User, LogOut, Calendar } from "lucide-react";
 import logoUrl from "@assets/infusemedspalogo_1756477455375.webp";
 import { CartToggle } from "@/components/Cart";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Header() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { isAuthenticated, user, isLoading } = useAuth();
 
   const navigationItems = [
     { href: "/", label: "Home" },
@@ -127,6 +137,64 @@ export default function Header() {
 
         <div className="flex items-center space-x-4">
           <CartToggle />
+          
+          {/* Auth Menu */}
+          {!isLoading && (
+            <>
+              {isAuthenticated ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="flex items-center gap-2" data-testid="button-user-menu">
+                      {user?.profileImageUrl ? (
+                        <img 
+                          src={user.profileImageUrl} 
+                          alt="Profile" 
+                          className="w-6 h-6 rounded-full object-cover"
+                        />
+                      ) : (
+                        <User className="h-5 w-5" />
+                      )}
+                      <span className="hidden md:inline">
+                        {user?.firstName || 'Account'}
+                      </span>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-48">
+                    <DropdownMenuLabel>
+                      {user?.firstName && user?.lastName 
+                        ? `${user.firstName} ${user.lastName}`
+                        : user?.email || 'My Account'
+                      }
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link href="/appointments" data-testid="link-my-appointments">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        My Appointments
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <a href="/api/logout" data-testid="link-logout">
+                        <LogOut className="h-4 w-4 mr-2" />
+                        Log Out
+                      </a>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button 
+                  asChild
+                  variant="outline" 
+                  className="hidden md:flex"
+                  data-testid="button-login-header"
+                >
+                  <a href="/api/login">Log In</a>
+                </Button>
+              )}
+            </>
+          )}
+          
           <Button 
             onClick={handleBookNow}
             className="cta-button text-primary-foreground"
@@ -187,6 +255,48 @@ export default function Header() {
                   </Link>
                 </div>
                 
+                {/* Mobile Auth */}
+                {!isLoading && (
+                  <>
+                    {isAuthenticated ? (
+                      <div className="border-t pt-4 space-y-3">
+                        <div className="text-sm text-muted-foreground">
+                          {user?.firstName && user?.lastName 
+                            ? `${user.firstName} ${user.lastName}`
+                            : user?.email || 'Account'
+                          }
+                        </div>
+                        <Link 
+                          href="/appointments"
+                          onClick={() => setIsOpen(false)}
+                          data-testid="mobile-link-appointments"
+                        >
+                          <span className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                            My Appointments
+                          </span>
+                        </Link>
+                        <a 
+                          href="/api/logout"
+                          className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                          data-testid="mobile-link-logout"
+                        >
+                          Log Out
+                        </a>
+                      </div>
+                    ) : (
+                      <Button 
+                        asChild
+                        variant="outline" 
+                        className="w-full"
+                        onClick={() => setIsOpen(false)}
+                        data-testid="mobile-button-login"
+                      >
+                        <a href="/api/login">Log In</a>
+                      </Button>
+                    )}
+                  </>
+                )}
+
                 <Button 
                   onClick={() => { handleBookNow(); setIsOpen(false); }}
                   className="w-full cta-button text-primary-foreground"
