@@ -194,6 +194,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Get user's appointments - protected
+  app.get("/api/my-appointments", isAuthenticated, async (req, res) => {
+    try {
+      const user = req.user as any;
+      const appointments = await storage.getUserAppointments(user.email);
+      
+      // Sort appointments by date (newest first)
+      const sortedAppointments = appointments.sort((a, b) => 
+        new Date(b.appointmentDateTime).getTime() - new Date(a.appointmentDateTime).getTime()
+      );
+      
+      res.json(sortedAppointments);
+    } catch (error) {
+      console.error("Error fetching user appointments:", error);
+      res.status(500).json({ message: "Failed to fetch appointments" });
+    }
+  });
+
+  // Reschedule appointment - protected
+  app.put("/api/appointments/:id/reschedule", isAuthenticated, async (req, res) => {
+    try {
+      const user = req.user as any;
+      const { appointmentDateTime } = req.body;
+      
+      if (!appointmentDateTime) {
+        return res.status(400).json({ message: "New appointment date/time is required" });
+      }
+
+      // Get the appointment to verify ownership
+      const appointment = await storage.getAppointment(req.params.id);
+      if (!appointment) {
+        return res.status(404).json({ message: "Appointment not found" });
+      }
+
+      // Verify the appointment belongs to the current user
+      if (appointment.customerEmail !== user.email) {
+        return res.status(403).json({ message: "Not authorized to modify this appointment" });
+      }
+
+      // Update the appointment
+      const updatedAppointment = await storage.updateAppointment(req.params.id, {
+        appointmentDateTime,
+        status: "rescheduled"
+      });
+
+      if (!updatedAppointment) {
+        return res.status(404).json({ message: "Failed to update appointment" });
+      }
+
+      // TODO: Also update in Dynamics 365 if needed
+      
+      res.json({
+        ...updatedAppointment,
+        message: "Appointment rescheduled successfully"
+      });
+    } catch (error) {
+      console.error("Error rescheduling appointment:", error);
+      res.status(500).json({ message: "Failed to reschedule appointment" });
+    }
+  });
+
   // Dynamics 365 availability endpoint
   app.get("/api/availability/:serviceId", async (req, res) => {
     try {

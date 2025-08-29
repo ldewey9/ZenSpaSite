@@ -11,6 +11,7 @@ import About from "./pages/about";
 import Contact from "./pages/contact";
 import Checkout from "./pages/checkout";
 import AuthPage from "./pages/auth";
+import AppointmentsPage from "./pages/appointments";
 import Header from "./components/header";
 import Footer from "./components/footer";
 import { CartProvider } from "./contexts/CartContext";
@@ -34,6 +35,7 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/auth" component={AuthPage} />
+      <Route path="/appointments" component={AppointmentsPage} />
       <Route component={NotFound} />
     </Switch>
   );
