@@ -66,6 +66,14 @@ export default function Home() {
               Comprehensive regenerative therapies and natural health practices designed to restore your vitality
             </p>
           </div>
+          <div className="text-center mt-12">
+            <Button asChild variant="ghost" className="text-primary text-accent font-medium text-lg pt-[25px] pb-[25px]">
+              <Link href="/services" data-testid="link-view-all-services">
+                View All Services <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+            </Button>
+          </div>
+
 
           {servicesLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -86,13 +94,7 @@ export default function Home() {
             </div>
           )}
 
-          <div className="text-center mt-12">
-            <Button asChild variant="ghost" className="text-primary hover:text-accent font-medium text-lg">
-              <Link href="/services" data-testid="link-view-all-services">
-                View All Services <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
-            </Button>
-          </div>
+
         </div>
       </section>
 
