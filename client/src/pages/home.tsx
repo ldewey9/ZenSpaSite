@@ -10,7 +10,7 @@ import type { Service, SpecialOffer } from "@shared/schema";
 
 export default function Home() {
   const { data: featuredServices, isLoading: servicesLoading } = useQuery<Service[]>({
-    queryKey: ["/api/services/featured"],
+    queryKey: ["/api/services/special-offers"],
   });
 
   const { data: specialOffers, isLoading: offersLoading } = useQuery<SpecialOffer[]>({
@@ -59,14 +59,14 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4" data-testid="text-services-title">
-              Our Wellness Services
+              Featured Services with Special Offers
             </h2>
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Comprehensive regenerative therapies and natural health practices designed to restore your vitality
+              Discover our current promotions and special deals on wellness services
             </p>
           </div>
           <div className="text-center mt-12">
-            <Button asChild variant="ghost" className="text-primary text-accent font-medium text-lg pt-[25px] pb-[25px]">
+            <Button asChild variant="ghost" className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 hover:bg-accent hover:text-accent-foreground h-10 px-4 py-2 text-accent font-medium text-lg pt-[25px] pb-[25px]">
               <Link href="/services" data-testid="link-view-all-services">
                 View All Services <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
@@ -76,7 +76,7 @@ export default function Home() {
 
           {servicesLoading ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[...Array(6)].map((_, i) => (
+              {[...Array(3)].map((_, i) => (
                 <div key={i} className="bg-background rounded-xl border border-border p-6 animate-pulse">
                   <div className="w-full h-48 bg-muted rounded-lg mb-4"></div>
                   <div className="h-6 bg-muted rounded mb-3"></div>
@@ -85,11 +85,17 @@ export default function Home() {
                 </div>
               ))}
             </div>
-          ) : (
+          ) : featuredServices && featuredServices.length > 0 ? (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 pt-[25px] pb-[25px]">
-              {featuredServices?.map((service) => (
+              {featuredServices.map((service) => (
                 <ServiceCard key={service.id} service={service} featured />
               ))}
+            </div>
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground text-lg">
+                No special offers currently available. Check back soon for amazing deals!
+              </p>
             </div>
           )}
 

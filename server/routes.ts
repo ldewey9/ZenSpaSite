@@ -22,15 +22,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/services/:id", async (req, res) => {
+  app.get("/api/services/special-offers", async (req, res) => {
     try {
-      const service = await storage.getServiceById(req.params.id);
-      if (!service) {
-        return res.status(404).json({ message: "Service not found" });
-      }
-      res.json(service);
+      const services = await storage.getServicesWithSpecialOffers();
+      res.json(services);
     } catch (error) {
-      res.status(500).json({ message: "Failed to fetch service" });
+      res.status(500).json({ message: "Failed to fetch services with special offers" });
     }
   });
 
@@ -40,6 +37,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(services);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch services by category" });
+    }
+  });
+
+  app.get("/api/services/:id", async (req, res) => {
+    try {
+      const service = await storage.getServiceById(req.params.id);
+      if (!service) {
+        return res.status(404).json({ message: "Service not found" });
+      }
+      res.json(service);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch service" });
     }
   });
 

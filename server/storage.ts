@@ -10,6 +10,7 @@ export interface IStorage {
   getServiceById(id: string): Promise<Service | undefined>;
   getServicesByCategory(category: string): Promise<Service[]>;
   getFeaturedServices(): Promise<Service[]>;
+  getServicesWithSpecialOffers(): Promise<Service[]>;
   createService(service: InsertService): Promise<Service>;
   
   getAllSpecialOffers(): Promise<SpecialOffer[]>;
@@ -717,6 +718,12 @@ export class MemStorage implements IStorage {
     );
   }
 
+  async getServicesWithSpecialOffers(): Promise<Service[]> {
+    return Array.from(this.services.values()).filter(
+      service => service.specialOffer !== null && service.specialOffer !== ""
+    );
+  }
+
   async createService(insertService: InsertService): Promise<Service> {
     const id = randomUUID();
     const service: Service = { 
@@ -726,7 +733,13 @@ export class MemStorage implements IStorage {
       price: insertService.price || null,
       specialOffer: insertService.specialOffer || null,
       benefits: (insertService.benefits as string[]) || [],
-      bookingUrl: insertService.bookingUrl || null
+      bookingUrl: insertService.bookingUrl || null,
+      shortDescription: insertService.shortDescription || null,
+      longDescription: insertService.longDescription || null,
+      subcategory: insertService.subcategory || null,
+      duration: insertService.duration || null,
+      serviceCode: insertService.serviceCode || null,
+      image: insertService.image || undefined
     };
     this.services.set(id, service);
     return service;
