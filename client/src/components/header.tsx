@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, User, LogOut, Calendar } from "lucide-react";
-import logoUrl from "@assets/infusemedspalogo_1756477455375.webp";
+import logoUrl from "@assets/generated_images/Med_spa_logo_design_7c09dd53.png";
 import { CartToggle } from "@/components/Cart";
 import { useAuth } from "@/hooks/useAuth";
 
