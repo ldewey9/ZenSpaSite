@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Ocean Teal Palette: #b2d8d8, #66b2b2, #008080, #006666, #004c4c */
+  --background: hsl(180, 32%, 94%);  /* #b2d8d8 - light teal background */
+  --foreground: hsl(180, 100%, 15%); /* #004c4c - deep teal */
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(180, 100%, 15%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(180, 100%, 15%);
+  --primary: hsl(180, 100%, 25%);    /* #008080 - classic teal */
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(180, 32%, 85%);   /* lighter version of #b2d8d8 */
+  --secondary-foreground: hsl(180, 100%, 15%);
+  --muted: hsl(180, 25%, 88%);
+  --muted-foreground: hsl(180, 100%, 20%);
+  --accent: hsl(180, 46%, 55%);      /* #66b2b2 - medium teal */
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 62%, 50%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(180, 25%, 82%);
+  --input: hsl(180, 25%, 82%);
+  --ring: hsl(180, 100%, 25%);
+  --chart-1: hsl(180, 100%, 25%);
+  --chart-2: hsl(180, 46%, 55%);
+  --chart-3: hsl(180, 100%, 20%);    /* #006666 - dark teal */
+  --chart-4: hsl(180, 100%, 15%);
+  --chart-5: hsl(180, 32%, 85%);
+  --sidebar: hsl(0, 0%, 100%);
+  --sidebar-foreground: hsl(180, 100%, 15%);
+  --sidebar-primary: hsl(180, 100%, 25%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(180, 32%, 85%);
+  --sidebar-accent-foreground: hsl(180, 100%, 25%);
+  --sidebar-border: hsl(180, 25%, 82%);
+  --sidebar-ring: hsl(180, 100%, 25%);
+  --font-sans: 'Inter', 'Open Sans', sans-serif;
+  --font-serif: 'Georgia', serif;
+  --font-mono: 'Menlo', monospace;
+  --radius: 0.75rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(145, 15%, 52% / 0.05);
+  --shadow-xs: 0px 2px 0px 0px hsl(145, 15%, 52% / 0.05);
+  --shadow-sm: 0px 2px 0px 0px hsl(145, 15%, 52% / 0.05), 0px 1px 2px -1px hsl(145, 15%, 52% / 0.1);
+  --shadow: 0px 2px 0px 0px hsl(145, 15%, 52% / 0.05), 0px 1px 2px -1px hsl(145, 15%, 52% / 0.1);
+  --shadow-md: 0px 2px 0px 0px hsl(145, 15%, 52% / 0.05), 0px 2px 4px -1px hsl(145, 15%, 52% / 0.1);
+  --shadow-lg: 0px 2px 0px 0px hsl(145, 15%, 52% / 0.05), 0px 4px 6px -1px hsl(145, 15%, 52% / 0.1);
+  --shadow-xl: 0px 2px 0px 0px hsl(145, 15%, 52% / 0.05), 0px 8px 10px -1px hsl(145, 15%, 52% / 0.1);
+  --shadow-2xl: 0px 2px 0px 0px hsl(145, 15%, 52% / 0.05);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  /* Dark mode using Ocean Teal palette */
+  --background: hsl(180, 100%, 8%);   /* darker version of #004c4c */
+  --foreground: hsl(180, 32%, 85%);   /* light teal for text */
+  --card: hsl(180, 80%, 12%);
+  --card-foreground: hsl(180, 30%, 82%);
+  --popover: hsl(180, 80%, 12%);
+  --popover-foreground: hsl(180, 30%, 82%);
+  --primary: hsl(180, 100%, 35%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(180, 60%, 18%);
+  --secondary-foreground: hsl(180, 30%, 82%);
+  --muted: hsl(180, 50%, 22%);
+  --muted-foreground: hsl(180, 25%, 70%);
+  --accent: hsl(180, 46%, 60%);
+  --accent-foreground: hsl(180, 100%, 8%);
+  --destructive: hsl(0, 62%, 50%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --border: hsl(180, 40%, 25%);
+  --input: hsl(180, 40%, 25%);
+  --ring: hsl(180, 100%, 35%);
+  --chart-1: hsl(180, 100%, 35%);
+  --chart-2: hsl(180, 46%, 60%);
+  --chart-3: hsl(180, 100%, 25%);
+  --chart-4: hsl(180, 100%, 15%);
+  --chart-5: hsl(180, 30%, 70%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+.hero-bg {
+  background: rgba(102, 178, 178, 0.1);
+}
+
+.service-card {
+  transition: all 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button {
+  background: var(--primary);
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 128, 128, 0.3);
+}
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
