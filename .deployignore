@@ -1,0 +1,24 @@
+# Deployment ignore file
+# Large files and directories that cause InvalidData errors
+
+# Large Git repository (42MB)
+.git/
+
+# Cache directories
+.cache/
+node_modules/
+
+# Backup directories with UTF-8 issues
+attached_assets_backup*/
+
+# Log files
+*.log
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
