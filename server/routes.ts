@@ -137,8 +137,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       try {
         // Sync with Dynamics 365 using correct table and fields
-        const services: Array<{serviceId: string, title: string, duration: number, price: number}> = 
-          Array.isArray(validatedData.services) ? validatedData.services : [];
+        const services = Array.isArray(validatedData.services) 
+          ? validatedData.services as Array<{serviceId: string, title: string, duration: number, price: number}>
+          : [];
         const medSpaAppointmentId = await dynamics365Service.createMedSpaAppointment({
           customerEmail: validatedData.customerEmail,
           customerName: validatedData.customerName,
