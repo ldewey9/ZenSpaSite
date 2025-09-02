@@ -69,7 +69,7 @@ export default function Footer() {
 
         <div className="border-t border-background/20 mt-8 pt-8 text-center">
           <p className="text-background/60">
-            © 2024 Infuse Zen Med Spa. All rights reserved. | Saratoga Springs, Utah
+            Ã‚Â© 2024 Infuse Zen Med Spa. All rights reserved. | Saratoga Springs, Utah
           </p>
         </div>
       </div>

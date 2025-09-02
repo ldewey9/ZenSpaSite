@@ -125,7 +125,7 @@ export default function Header() {
                         className="text-sm font-medium text-primary hover:text-accent transition-colors"
                         data-testid="link-all-services"
                       >
-                        View All Services →
+                        View All Services Ã¢Â†Â’
                       </NavigationMenuLink>
                     </div>
                   </div>
@@ -258,7 +258,7 @@ export default function Header() {
                     data-testid="mobile-link-all-services"
                   >
                     <span className="text-sm font-medium text-primary hover:text-accent transition-colors">
-                      View All Services →
+                      View All Services Ã¢Â†Â’
                     </span>
                   </Link>
                 </div>

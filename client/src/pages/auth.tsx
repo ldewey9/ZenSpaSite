@@ -187,7 +187,7 @@ export default function AuthPage() {
             <div className="pt-4">
               <Link href="/">
                 <Button variant="outline" data-testid="button-back-home">
-                  ← Back to Home
+                  â Back to Home
                 </Button>
               </Link>
             </div>
