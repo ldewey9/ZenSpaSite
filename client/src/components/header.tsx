@@ -125,7 +125,7 @@ export default function Header() {
                         className="text-sm font-medium text-primary hover:text-accent transition-colors"
                         data-testid="link-all-services"
                       >
-                        View All Services Ã¢Â†Â’
+                        View All Services → Ã¢Â†Â’
                       </NavigationMenuLink>
                     </div>
                   </div>
@@ -145,15 +145,7 @@ export default function Header() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className="flex items-center gap-2" data-testid="button-user-menu">
-                      {user?.profileImageUrl ? (
-                        <img 
-                          src={user.profileImageUrl} 
-                          alt="Profile" 
-                          className="w-6 h-6 rounded-full object-cover"
-                        />
-                      ) : (
-                        <User className="h-5 w-5" />
-                      )}
+                      <User className="h-5 w-5" />
                       <span className="hidden md:inline">
                         {user?.firstName || 'Account'}
                       </span>

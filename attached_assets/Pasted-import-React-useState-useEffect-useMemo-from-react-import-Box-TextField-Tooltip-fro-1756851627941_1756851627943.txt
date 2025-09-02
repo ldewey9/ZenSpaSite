@@ -1,0 +1,480 @@
+import React, { useState, useEffect, useMemo } from "react";
+import { Box, TextField, Tooltip } from "@mui/material";
+
+// ---------- Utility Style ----------
+const sectionBoxStyle = {
+  padding: "16px",
+  borderRadius: "8px",
+  display: "flex",
+  flexDirection: "column",
+  width: "100%",
+  boxSizing: "border-box",
+  background: "#fff",
+  marginBottom: "16px"
+};
+
+// ---------- Days from Today helper ----------
+function daysFromToday(date: Date): string {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const diff = Math.floor((date.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+  if (diff === 0) return "Today";
+  const weeks = Math.floor(Math.abs(diff) / 7);
+  const days = Math.abs(diff) % 7;
+  const direction = diff > 0 ? "from today" : "ago";
+  return `${weeks ? weeks + " week" + (weeks > 1 ? "s " : " ") : ""}${
+    days ? days + " day" + (days > 1 ? "s " : " ") : ""
+  }${direction}`;
+}
+
+// ---------- Custom Day with Tooltip ----------
+function CustomDay({ day, children }: { day: Date; children: React.ReactNode }) {
+  return (
+    <Tooltip title={daysFromToday(day)} arrow>
+      <span>{children}</span>
+    </Tooltip>
+  );
+}
+
+// ---------- Appointment Creation Dialog ----------
+interface AppointmentDialogProps {
+  open: boolean;
+  date: Date | null;
+  onClose: () => void;
+  onCreate: (title: string) => void;
+}
+const AppointmentDialog: React.FC<AppointmentDialogProps> = ({
+  open,
+  date,
+  onClose,
+  onCreate,
+}) => {
+  const [title, setTitle] = useState("");
+  useEffect(() => setTitle(""), [open, date]);
+  if (!open) return null;
+  return (
+    <Box
+      sx={{
+        position: "fixed",
+        top: 0, left: 0, width: "100vw", height: "100vh",
+        background: "rgba(0,0,0,0.3)",
+        zIndex: 1000,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+      }}
+    >
+      <Box
+        sx={{
+          background: "#fff",
+          borderRadius: "8px",
+          boxShadow: "0 2px 16px rgba(0,0,0,0.2)",
+          minWidth: "320px",
+          maxWidth: "90vw",
+          padding: "24px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "16px"
+        }}
+      >
+        <h2 style={{ margin: 0 }}>Create Med Spa Appointment</h2>
+        <div>
+          {date
+            ? `Create appointment for ${date.toLocaleString()}`
+            : "Select a date/time for the appointment."}
+        </div>
+        <TextField
+          label="Service/Title"
+          value={title}
+          onChange={e => setTitle(e.target.value)}
+          fullWidth
+          autoFocus
+        />
+        <Box sx={{ display: "flex", gap: "12px", justifyContent: "flex-end" }}>
+          <button
+            onClick={onClose}
+            style={{
+              background: "#eee",
+              color: "#333",
+              border: "none",
+              padding: "8px 16px",
+              borderRadius: "6px",
+              cursor: "pointer"
+            }}
+          >
+            Cancel
+          </button>
+          <button
+            onClick={() => {
+              if (title.trim()) onCreate(title.trim());
+            }}
+            style={{
+              background: "#1976d2",
+              color: "#fff",
+              border: "none",
+              padding: "8px 16px",
+              borderRadius: "6px",
+              cursor: title.trim() ? "pointer" : "not-allowed",
+              opacity: title.trim() ? 1 : 0.7
+            }}
+            disabled={!title.trim()}
+          >
+            Create
+          </button>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+// ---------- Header ----------
+interface PageHeaderProps {
+  view: "day" | "week";
+  onViewChange: (v: "day" | "week") => void;
+  selectedDate: Date;
+  onDateChange: (d: Date) => void;
+  onRefresh: () => void;
+}
+const PageHeader: React.FC<PageHeaderProps> = ({
+  view,
+  onViewChange,
+  selectedDate,
+  onDateChange,
+  onRefresh,
+}) => {
+  const dateStr = selectedDate.toISOString().slice(0, 10);
+  return (
+    <Box sx={sectionBoxStyle}>
+      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" }}>
+        <h1 style={{ margin: 0, fontSize: "1.5rem" }}>Med Spa Schedule Board</h1>
+        <Box sx={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
+          <Box sx={{ display: "flex", gap: "8px" }}>
+            <button
+              onClick={() => onViewChange("day")}
+              style={{
+                background: view === "day" ? "#1976d2" : "#eee",
+                color: view === "day" ? "#fff" : "#333",
+                border: "none",
+                padding: "8px 16px",
+                borderRadius: "6px",
+                cursor: "pointer",
+                fontWeight: view === "day" ? "bold" : "normal"
+              }}
+            >
+              Day
+            </button>
+            <button
+              onClick={() => onViewChange("week")}
+              style={{
+                background: view === "week" ? "#1976d2" : "#eee",
+                color: view === "week" ? "#fff" : "#333",
+                border: "none",
+                padding: "8px 16px",
+                borderRadius: "6px",
+                cursor: "pointer",
+                fontWeight: view === "week" ? "bold" : "normal"
+              }}
+            >
+              Week
+            </button>
+          </Box>
+          <TextField
+            type="date"
+            label={view === "day" ? "Select Day" : "Select Week"}
+            value={dateStr}
+            onChange={e => {
+              const val = e.target.value;
+              if (val) {
+                const d = new Date(val);
+                onDateChange(d);
+              }
+            }}
+            size="small"
+            sx={{ minWidth: "140px" }}
+            InputLabelProps={{ shrink: true }}
+          />
+          <button
+            onClick={onRefresh}
+            style={{
+              background: "#1976d2",
+              color: "#fff",
+              border: "none",
+              padding: "8px 16px",
+              borderRadius: "6px",
+              cursor: "pointer"
+            }}
+          >
+            Refresh
+          </button>
+        </Box>
+      </Box>
+    </Box>
+  );
+};
+
+// ---------- Time Slots ----------
+function getTimeSlotsForView(view: "day" | "week", selectedDate: Date): Date[] {
+  if (view === "day") {
+    const slots: Date[] = [];
+    const base = new Date(selectedDate);
+    base.setHours(8, 0, 0, 0);
+    for (let h = 8; h <= 19; h++) {
+      const slot = new Date(base);
+      slot.setHours(h, 0, 0, 0);
+      slots.push(slot);
+    }
+    return slots;
+  } else {
+    const slots: Date[] = [];
+    const base = new Date(selectedDate);
+    const day = base.getDay();
+    const monday = new Date(base);
+    monday.setDate(base.getDate() - ((day + 6) % 7));
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      slots.push(d);
+    }
+    return slots;
+  }
+}
+
+// ---------- Schedule Grid ----------
+interface ResourceRow {
+  id: string;
+  name: string;
+}
+interface Appointment {
+  id: string;
+  resourceId: string;
+  start: Date;
+  end: Date;
+  title: string;
+  duration: number;
+  customerName?: string;
+}
+interface ScheduleGridProps {
+  resources: ResourceRow[];
+  appointments: Appointment[];
+  view: "day" | "week";
+  selectedDate: Date;
+  onCellCreate: (resourceId: string, slot: Date) => void;
+}
+const ScheduleGrid: React.FC<ScheduleGridProps> = ({
+  resources,
+  appointments,
+  view,
+  selectedDate,
+  onCellCreate,
+}) => {
+  const timeSlots = useMemo(() => getTimeSlotsForView(view, selectedDate), [view, selectedDate]);
+
+  function findAppointment(resourceId: string, slot: Date): Appointment | null {
+    if (view === "day") {
+      return appointments.find(a =>
+        a.resourceId === resourceId && a.start <= slot && a.end > slot
+      ) || null;
+    } else {
+      return appointments.find(a =>
+        a.resourceId === resourceId && a.start.toDateString() === slot.toDateString()
+      ) || null;
+    }
+  }
+
+  return (
+    <Box sx={{ ...sectionBoxStyle, flex: 1, minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column", background: "#fff", marginBottom: 0 }}>
+      {/* Header */}
+      <Box sx={{ display: "flex", borderBottom: "1px solid #e0e0e0", background: "#e3f2fd" }}>
+        <Box sx={{ width: "200px", minWidth: "200px" }} />
+        {timeSlots.map((slot, idx) => (
+          <Box key={idx} sx={{ flex: 1, textAlign: "center", fontWeight: 600, padding: "8px 0" }}>
+            {view === "day"
+              ? `${slot.getHours()}:00`
+              : slot.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}
+          </Box>
+        ))}
+      </Box>
+      {/* Body */}
+      <Box sx={{ flex: 1, overflow: "auto" }}>
+        {resources.map(resource => (
+          <Box key={resource.id} sx={{ display: "flex", borderBottom: "1px solid #e0e0e0" }}>
+            <Box sx={{ width: "200px", minWidth: "200px", padding: "8px", background: "#1976d2", color: "#fff" }}>
+              <div style={{ fontWeight: 600 }}>{resource.name}</div>
+            </Box>
+            {timeSlots.map((slot, idx) => {
+              const appointment = findAppointment(resource.id, slot);
+              return (
+                <Box
+                  key={idx}
+                  sx={{
+                    flex: 1,
+                    borderLeft: idx === 0 ? undefined : "1px solid #e0e0e0",
+                    padding: "8px",
+                    background: appointment ? "#1976d2" : "transparent",
+                    color: appointment ? "#fff" : "#666",
+                    cursor: "pointer",
+                    textAlign: "center"
+                  }}
+                  onClick={() => {
+                    if (!appointment) onCellCreate(resource.id, slot);
+                  }}
+                >
+                  {appointment && (
+                    <Box>
+                      <div style={{ fontWeight: "bold" }}>{appointment.title}</div>
+                      <div style={{ fontSize: "0.85em" }}>{appointment.duration} mins</div>
+                      {appointment.customerName && (
+                        <div style={{ fontSize: "0.85em", marginTop: "2px" }}>{appointment.customerName}</div>
+                      )}
+                    </Box>
+                  )}
+                </Box>
+              );
+            })}
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+};
+
+// ---------- Main Component ----------
+interface GeneratedComponentProps { dataApi: any; }
+const GeneratedComponent: React.FC<GeneratedComponentProps> = ({ dataApi }) => {
+  const [view, setView] = useState<"day" | "week">("day");
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+  const [resources, setResources] = useState<ResourceRow[]>([]);
+  const [appointments, setAppointments] = useState<Appointment[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogDate, setDialogDate] = useState<Date | null>(null);
+  const [dialogResourceId, setDialogResourceId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!dataApi) return;
+    let isMounted = true;
+    setLoading(true);
+    (async () => {
+      try {
+        // Resources
+        const resResult = await dataApi.queryTable("spa_medsparesource", {
+          select: ["spa_medsparesourceid", "spa_name"],
+          pageSize: 100,
+        });
+        const resourceRows = resResult.rows.map((r: any) => ({
+          id: r.spa_medsparesourceid,
+          name: r.spa_name || "(Unnamed Resource)",
+        }));
+
+        // Filter
+        let filter = "";
+        if (view === "day") {
+          const dateStr = selectedDate.toISOString().slice(0, 10);
+          filter = `spa_starttimecalendar ge ${dateStr}T00:00:00Z and spa_starttimecalendar lt ${dateStr}T23:59:59Z`;
+        } else {
+          const slots = getTimeSlotsForView("week", selectedDate);
+          const startStr = slots[0].toISOString().slice(0, 10);
+          const endStr = slots[6].toISOString().slice(0, 10);
+          filter = `spa_starttimecalendar ge ${startStr}T00:00:00Z and spa_starttimecalendar lt ${endStr}T23:59:59Z`;
+        }
+
+        // Appointments
+        const appResult = await dataApi.queryTable("spa_medspaappointment", {
+          select: [
+            "spa_medspaappointmentid",
+            "spa_resouceid",
+            "spa_starttimecalendar",
+            "spa_endtimecalendar",
+            "spa_serviceid",
+            "spa_totalduration",
+            "spa_customerid",
+            "spa_serviceid@OData.Community.Display.V1.FormattedValue",
+            "spa_customerid@OData.Community.Display.V1.FormattedValue",
+            "spa_resouceid@OData.Community.Display.V1.FormattedValue",
+          ],
+          pageSize: 200,
+          filter,
+        });
+        const appointmentRows = appResult.rows.map((a: any) => ({
+          id: a.spa_medspaappointmentid,
+          resourceId: a.spa_resouceid,
+          start: new Date(a.spa_starttimecalendar),
+          end: new Date(a.spa_endtimecalendar),
+          title: a["spa_serviceid@OData.Community.Display.V1.FormattedValue"] || a.spa_serviceid || "(No Title)",
+          duration: a.spa_totalduration,
+          customerName: a["spa_customerid@OData.Community.Display.V1.FormattedValue"] || "",
+        }));
+
+        if (isMounted) {
+          setResources(resourceRows);
+          setAppointments(appointmentRows);
+          setLoading(false);
+        }
+      } catch (err) {
+        if (isMounted) {
+          setResources([]);
+          setAppointments([]);
+          setLoading(false);
+        }
+      }
+    })();
+    return () => { isMounted = false; };
+  }, [view, selectedDate, dataApi]);
+
+  const handleCellCreate = (resourceId: string, slot: Date) => {
+    setDialogResourceId(resourceId);
+    setDialogDate(slot);
+    setDialogOpen(true);
+  };
+
+  const handleCreateAppointment = async (title: string) => {
+    if (!dialogResourceId || !dialogDate) return;
+    setDialogOpen(false);
+    setLoading(true);
+    try {
+      await dataApi.createRow("spa_medspaappointment", {
+        spa_resouceid: dialogResourceId,
+        spa_starttimecalendar: dialogDate.toISOString(),
+        spa_endtimecalendar: new Date(dialogDate.getTime() + 60 * 60 * 1000).toISOString(),
+        spa_serviceid: title,
+        spa_totalduration: 60,
+      });
+      setSelectedDate(new Date(selectedDate)); // trigger reload
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <Box sx={{ display: "flex", flexDirection: "column", height: "100%", width: "100%", padding: "24px", background: "#f4f6f8" }}>
+      <PageHeader
+        view={view}
+        onViewChange={setView}
+        selectedDate={selectedDate}
+        onDateChange={setSelectedDate}
+        onRefresh={() => setSelectedDate(new Date(selectedDate))}
+      />
+      {loading ? (
+        <Box sx={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <span>Loading…</span>
+        </Box>
+      ) : (
+        <ScheduleGrid
+          resources={resources}
+          appointments={appointments}
+          view={view}
+          selectedDate={selectedDate}
+          onCellCreate={handleCellCreate}
+        />
+      )}
+      <AppointmentDialog
+        open={dialogOpen}
+        date={dialogDate}
+        onClose={() => setDialogOpen(false)}
+        onCreate={handleCreateAppointment}
+      />
+    </Box>
+  );
+};
+
+export default GeneratedComponent;
